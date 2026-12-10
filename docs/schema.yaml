@@ -153,8 +153,339 @@ paths:
           description: No response body
         '403':
           description: No response body
+  /api/v1/courses/:
+    get:
+      operationId: v1_courses_list
+      summary: List all courses
+      parameters:
+      - in: query
+        name: course_code
+        schema:
+          type: string
+      - in: query
+        name: course_duration
+        schema:
+          type: integer
+      - in: query
+        name: max_duration
+        schema:
+          type: integer
+      - in: query
+        name: min_duration
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Courses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCourseList'
+          description: ''
+    post:
+      operationId: v1_courses_create
+      summary: Create a new course
+      tags:
+      - Courses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CourseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CourseRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+          description: ''
+  /api/v1/courses/{course_id}/:
+    get:
+      operationId: v1_courses_retrieve
+      summary: Retrieve course details
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Course.
+        required: true
+      tags:
+      - Courses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+          description: ''
+    put:
+      operationId: v1_courses_update
+      summary: Update a course
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Course.
+        required: true
+      tags:
+      - Courses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CourseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CourseRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+          description: ''
+    patch:
+      operationId: v1_courses_partial_update
+      summary: Partially update a course
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Course.
+        required: true
+      tags:
+      - Courses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCourseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCourseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCourseRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+          description: ''
+    delete:
+      operationId: v1_courses_destroy
+      summary: Delete a course
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Course.
+        required: true
+      tags:
+      - Courses
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+        '409':
+          description: No response body
+  /api/v1/courses/{course_id}/students/:
+    get:
+      operationId: v1_courses_students_list
+      summary: List students enrolled in a course
+      parameters:
+      - in: path
+        name: course_id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Course.
+        required: true
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - Courses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCourseStudentList'
+          description: ''
+  /api/v1/courses/my-course/:
+    get:
+      operationId: v1_courses_my_course_retrieve
+      summary: Retrieve student's assigned course
+      tags:
+      - Courses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssignedCourse'
+          description: ''
+        '404':
+          description: No response body
 components:
   schemas:
+    AssignedCourse:
+      type: object
+      properties:
+        course_id:
+          type: integer
+          readOnly: true
+        course_name:
+          type: string
+          readOnly: true
+        course_code:
+          type: string
+          readOnly: true
+        course_duration:
+          type: integer
+          readOnly: true
+          description: Course duration in months.
+      required:
+      - course_code
+      - course_duration
+      - course_id
+      - course_name
+    Course:
+      type: object
+      properties:
+        course_id:
+          type: integer
+          readOnly: true
+        course_name:
+          type: string
+          maxLength: 150
+        course_code:
+          type: string
+          maxLength: 20
+        course_duration:
+          type: integer
+          maximum: 4294967295
+          minimum: 1
+          format: int64
+          description: Course duration in months.
+        enrolled_students:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - course_code
+      - course_duration
+      - course_id
+      - course_name
+      - created_at
+      - enrolled_students
+      - updated_at
+    CourseRequest:
+      type: object
+      properties:
+        course_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        course_code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        course_duration:
+          type: integer
+          maximum: 4294967295
+          minimum: 1
+          format: int64
+          description: Course duration in months.
+      required:
+      - course_code
+      - course_duration
+      - course_name
+    CourseStudent:
+      type: object
+      properties:
+        student_id:
+          type: integer
+          readOnly: true
+        roll_number:
+          type: string
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        phone:
+          type: string
+          readOnly: true
+      required:
+      - email
+      - full_name
+      - phone
+      - roll_number
+      - student_id
     LoginRequest:
       type: object
       description: Authenticate a user and generate JWT tokens.
@@ -202,6 +533,69 @@ components:
           type: string
       required:
       - message
+    PaginatedCourseList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Course'
+    PaginatedCourseStudentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourseStudent'
+    PatchedCourseRequest:
+      type: object
+      properties:
+        course_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        course_code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        course_duration:
+          type: integer
+          maximum: 4294967295
+          minimum: 1
+          format: int64
+          description: Course duration in months.
     RoleEnum:
       enum:
       - ADMIN
