@@ -28,6 +28,11 @@ urlpatterns = [
         include("apps.courses.urls")
     ),
 
+    path(
+    "api/v1/students/",
+    include("apps.students.urls")
+),
+
     # API Documentation
     path(
         "api/schema/",

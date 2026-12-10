@@ -380,6 +380,211 @@ paths:
           description: ''
         '404':
           description: No response body
+  /api/v1/students/:
+    get:
+      operationId: v1_students_list
+      summary: List all students
+      parameters:
+      - in: query
+        name: course_code
+        schema:
+          type: string
+      - in: query
+        name: course_id
+        schema:
+          type: number
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - in: query
+        name: roll_number
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Students
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStudentReadList'
+          description: ''
+    post:
+      operationId: v1_students_create
+      summary: Register a new student
+      tags:
+      - Students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudentWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudentWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentRead'
+          description: ''
+        '400':
+          description: No response body
+  /api/v1/students/{student_id}/:
+    get:
+      operationId: v1_students_retrieve
+      summary: Retrieve student details
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Student.
+        required: true
+      tags:
+      - Students
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentRead'
+          description: ''
+    put:
+      operationId: v1_students_update
+      summary: Update student details
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Student.
+        required: true
+      tags:
+      - Students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudentWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudentWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentRead'
+          description: ''
+        '400':
+          description: No response body
+    patch:
+      operationId: v1_students_partial_update
+      summary: Partially update student details
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Student.
+        required: true
+      tags:
+      - Students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentWriteRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentRead'
+          description: ''
+        '400':
+          description: No response body
+    delete:
+      operationId: v1_students_destroy
+      summary: Delete student and associated account
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Student.
+        required: true
+      tags:
+      - Students
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+        '409':
+          description: No response body
+  /api/v1/students/me/:
+    get:
+      operationId: v1_students_me_retrieve
+      summary: Retrieve authenticated student's profile
+      tags:
+      - Students
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentRead'
+          description: ''
+        '404':
+          description: No response body
 components:
   schemas:
     AssignedCourse:
@@ -579,6 +784,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/CourseStudent'
+    PaginatedStudentReadList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentRead'
     PatchedCourseRequest:
       type: object
       properties:
@@ -596,6 +824,36 @@ components:
           minimum: 1
           format: int64
           description: Course duration in months.
+    PatchedStudentWriteRequest:
+      type: object
+      properties:
+        roll_number:
+          type: string
+          minLength: 1
+          maxLength: 30
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 128
+        phone:
+          oneOf:
+          - type: string
+            pattern: ^\+?[0-9]{10,15}$
+            maxLength: 16
+          - type: string
+            maxLength: 0
+        course_id:
+          type: integer
     RoleEnum:
       enum:
       - ADMIN
@@ -604,6 +862,106 @@ components:
       description: |-
         * `ADMIN` - Admin
         * `STUDENT` - Student
+    StudentCourse:
+      type: object
+      properties:
+        course_id:
+          type: integer
+          readOnly: true
+        course_name:
+          type: string
+          readOnly: true
+        course_code:
+          type: string
+          readOnly: true
+        course_duration:
+          type: integer
+          readOnly: true
+          description: Course duration in months.
+      required:
+      - course_code
+      - course_duration
+      - course_id
+      - course_name
+    StudentRead:
+      type: object
+      properties:
+        student_id:
+          type: integer
+          readOnly: true
+        roll_number:
+          type: string
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        phone:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        course:
+          allOf:
+          - $ref: '#/components/schemas/StudentCourse'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - course
+      - created_at
+      - email
+      - full_name
+      - is_active
+      - phone
+      - roll_number
+      - student_id
+      - updated_at
+    StudentWriteRequest:
+      type: object
+      properties:
+        roll_number:
+          type: string
+          minLength: 1
+          maxLength: 30
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 128
+        phone:
+          oneOf:
+          - type: string
+            pattern: ^\+?[0-9]{10,15}$
+            maxLength: 16
+          - type: string
+            maxLength: 0
+        course_id:
+          type: integer
+      required:
+      - course_id
+      - email
+      - full_name
+      - roll_number
     TokenRefresh:
       type: object
       properties:

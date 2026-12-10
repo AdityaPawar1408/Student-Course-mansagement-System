@@ -21,11 +21,14 @@ media/
 staticfiles/
 *.log
 
-# Testing
-.pytest_cache/
+# Test coverage
 .coverage
+.coverage.*
 htmlcov/
+coverage.xml
 
+# Test caches
+.pytest_cache/
 # Code quality
 .ruff_cache/
 
