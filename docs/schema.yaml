@@ -5,6 +5,104 @@ info:
   description: REST API for managing students, courses, authentication and administrative
     operations.
 paths:
+  /api/v1/audit-logs/:
+    get:
+      operationId: v1_audit_logs_list
+      summary: List administrative audit records
+      parameters:
+      - in: query
+        name: action
+        schema:
+          type: string
+          enum:
+          - ACTIVATE
+          - BULK_REASSIGN
+          - CREATE
+          - DEACTIVATE
+          - DELETE
+          - REASSIGN
+          - UPDATE
+        description: |-
+          * `CREATE` - Create
+          * `UPDATE` - Update
+          * `DELETE` - Delete
+          * `ACTIVATE` - Activate
+          * `DEACTIVATE` - Deactivate
+          * `REASSIGN` - Reassign
+          * `BULK_REASSIGN` - Bulk Reassign
+      - in: query
+        name: actor_id_snapshot
+        schema:
+          type: integer
+      - in: query
+        name: end_date
+        schema:
+          type: string
+          format: date-time
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - in: query
+        name: resource_id
+        schema:
+          type: integer
+      - in: query
+        name: resource_type
+        schema:
+          type: string
+          enum:
+          - COURSE
+          - STUDENT
+        description: |-
+          * `STUDENT` - Student
+          * `COURSE` - Course
+      - in: query
+        name: start_date
+        schema:
+          type: string
+          format: date-time
+      tags:
+      - Audit Logs
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAuditLogList'
+          description: ''
+  /api/v1/audit-logs/{audit_id}/:
+    get:
+      operationId: v1_audit_logs_retrieve
+      summary: Retrieve an audit record
+      parameters:
+      - in: path
+        name: audit_id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Audit Log.
+        required: true
+      tags:
+      - Audit Logs
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLog'
+          description: ''
   /api/v1/auth/login/:
     post:
       operationId: v1_auth_login_create
@@ -551,8 +649,18 @@ paths:
           description: No response body
     delete:
       operationId: v1_students_destroy
-      summary: Delete student and associated account
+      summary: Delete or deactivate student
       parameters:
+      - in: query
+        name: mode
+        schema:
+          type: string
+          enum:
+          - deactivate
+          - permanent
+          - restrict
+          default: permanent
+        description: Student deletion strategy.
       - in: path
         name: student_id
         schema:
@@ -565,6 +673,93 @@ paths:
       - jwtAuth: []
       responses:
         '204':
+          description: No response body
+        '400':
+          description: No response body
+        '404':
+          description: No response body
+        '409':
+          description: No response body
+  /api/v1/students/{student_id}/activate/:
+    post:
+      operationId: v1_students_activate_create
+      summary: Activate student account
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Student.
+        required: true
+      tags:
+      - Students
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentRead'
+          description: ''
+        '404':
+          description: No response body
+        '409':
+          description: No response body
+  /api/v1/students/{student_id}/deactivate/:
+    post:
+      operationId: v1_students_deactivate_create
+      summary: Deactivate student account
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Student.
+        required: true
+      tags:
+      - Students
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentRead'
+          description: ''
+        '404':
+          description: No response body
+        '409':
+          description: No response body
+  /api/v1/students/bulk-reassign/:
+    post:
+      operationId: v1_students_bulk_reassign_create
+      summary: Reassign multiple students to a course
+      tags:
+      - Students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BulkCourseReassignmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BulkCourseReassignmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BulkCourseReassignmentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BulkCourseReassignmentResponse'
+          description: ''
+        '400':
           description: No response body
         '409':
           description: No response body
@@ -587,6 +782,24 @@ paths:
           description: No response body
 components:
   schemas:
+    ActionEnum:
+      enum:
+      - CREATE
+      - UPDATE
+      - DELETE
+      - ACTIVATE
+      - DEACTIVATE
+      - REASSIGN
+      - BULK_REASSIGN
+      type: string
+      description: |-
+        * `CREATE` - Create
+        * `UPDATE` - Update
+        * `DELETE` - Delete
+        * `ACTIVATE` - Activate
+        * `DEACTIVATE` - Deactivate
+        * `REASSIGN` - Reassign
+        * `BULK_REASSIGN` - Bulk Reassign
     AssignedCourse:
       type: object
       properties:
@@ -608,6 +821,83 @@ components:
       - course_duration
       - course_id
       - course_name
+    AuditLog:
+      type: object
+      properties:
+        audit_id:
+          type: integer
+          readOnly: true
+        actor_id_snapshot:
+          type: integer
+          readOnly: true
+          nullable: true
+        action:
+          allOf:
+          - $ref: '#/components/schemas/ActionEnum'
+          readOnly: true
+        resource_type:
+          allOf:
+          - $ref: '#/components/schemas/ResourceTypeEnum'
+          readOnly: true
+        resource_id:
+          type: integer
+          readOnly: true
+          nullable: true
+        metadata:
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action
+      - actor_id_snapshot
+      - audit_id
+      - created_at
+      - metadata
+      - resource_id
+      - resource_type
+    BulkCourseReassignmentRequest:
+      type: object
+      properties:
+        student_ids:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+          maxItems: 100
+        course_id:
+          type: integer
+      required:
+      - course_id
+      - student_ids
+    BulkCourseReassignmentResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        course_id:
+          type: integer
+        course_name:
+          type: string
+        requested_count:
+          type: integer
+        updated_count:
+          type: integer
+        unchanged_count:
+          type: integer
+        student_ids:
+          type: array
+          items:
+            type: integer
+      required:
+      - course_id
+      - course_name
+      - message
+      - requested_count
+      - student_ids
+      - unchanged_count
+      - updated_count
     Course:
       type: object
       properties:
@@ -738,6 +1028,29 @@ components:
           type: string
       required:
       - message
+    PaginatedAuditLogList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditLog'
     PaginatedCourseList:
       type: object
       required:
@@ -854,6 +1167,14 @@ components:
             maxLength: 0
         course_id:
           type: integer
+    ResourceTypeEnum:
+      enum:
+      - STUDENT
+      - COURSE
+      type: string
+      description: |-
+        * `STUDENT` - Student
+        * `COURSE` - Course
     RoleEnum:
       enum:
       - ADMIN

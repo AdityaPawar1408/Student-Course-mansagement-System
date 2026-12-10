@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     "apps.students.apps.StudentsConfig",
     "apps.courses.apps.CoursesConfig",
     "apps.dashboard.apps.DashboardConfig",
+    "apps.audit.apps.AuditConfig",
 ]
 
 
@@ -188,6 +189,10 @@ REST_FRAMEWORK = {
         "login": "10/minute",
         "token_refresh": "30/minute",
     },
+
+    "EXCEPTION_HANDLER": (
+    "common.exceptions.custom_exception_handler"
+),
 }
 
 
@@ -220,6 +225,10 @@ SIMPLE_JWT = {
     ),
 
     "TOKEN_TYPE_CLAIM": "token_type",
+
+    "CHECK_REVOKE_TOKEN": True,
+
+    "REVOKE_TOKEN_CLAIM": "hash_password",
 }
 
 
@@ -247,4 +256,83 @@ SPECTACULAR_SETTINGS = {
     },
 
     "COMPONENT_SPLIT_REQUEST": True,
+}
+
+
+LOG_DIR = BASE_DIR / "logs"
+
+LOG_DIR.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+
+LOGGING = {
+
+    "version": 1,
+
+    "disable_existing_loggers": False,
+
+    "formatters": {
+
+        "standard": {
+
+            "format": (
+                "{asctime} | "
+                "{levelname} | "
+                "{name} | "
+                "{message}"
+            ),
+
+            "style": "{",
+        },
+    },
+
+    "handlers": {
+
+        "console": {
+
+            "class": "logging.StreamHandler",
+
+            "formatter": "standard",
+
+            "level": "INFO",
+        },
+
+        "application_file": {
+
+            "class": (
+                "logging.handlers.RotatingFileHandler"
+            ),
+
+            "filename": str(
+                LOG_DIR / "application.log"
+            ),
+
+            "maxBytes": 5 * 1024 * 1024,
+
+            "backupCount": 3,
+
+            "formatter": "standard",
+
+            "level": "INFO",
+
+            "encoding": "utf-8",
+        },
+    },
+
+    "loggers": {
+
+        "scms": {
+
+            "handlers": [
+                "console",
+                "application_file",
+            ],
+
+            "level": "INFO",
+
+            "propagate": False,
+        },
+    },
 }

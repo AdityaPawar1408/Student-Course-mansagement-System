@@ -232,3 +232,60 @@ class StudentWriteSerializer(serializers.ModelSerializer):
                     "and selected course."
                 )
             }) from exc
+
+class StudentDeletionSerializer(serializers.Serializer):
+
+    mode = serializers.ChoiceField(
+        choices=[
+            "permanent",
+            "deactivate",
+            "restrict",
+        ],
+        default="permanent"
+    )
+
+
+class BulkCourseReassignmentSerializer(serializers.Serializer):
+
+    student_ids = serializers.ListField(
+        child=serializers.IntegerField(
+            min_value=1
+        ),
+        allow_empty=False,
+        max_length=100
+    )
+
+    course_id = serializers.PrimaryKeyRelatedField(
+        source="course",
+        queryset=Course.objects.all()
+    )
+
+    def validate_student_ids(self, value):
+
+        if len(value) != len(set(value)):
+            raise serializers.ValidationError(
+                "Duplicate student IDs are not allowed."
+            )
+
+        return value
+
+
+class BulkCourseReassignmentResponseSerializer(
+    serializers.Serializer
+):
+
+    message = serializers.CharField()
+
+    course_id = serializers.IntegerField()
+
+    course_name = serializers.CharField()
+
+    requested_count = serializers.IntegerField()
+
+    updated_count = serializers.IntegerField()
+
+    unchanged_count = serializers.IntegerField()
+
+    student_ids = serializers.ListField(
+        child=serializers.IntegerField()
+    )

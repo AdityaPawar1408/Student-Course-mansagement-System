@@ -2,6 +2,12 @@ from django.db import IntegrityError, transaction
 from django.db.models import Count
 from django.db.models.deletion import ProtectedError
 
+from rest_framework.exceptions import NotFound
+from common.exceptions import ConflictError
+
+from apps.audit.models import AuditLog
+from apps.audit.services import AuditService
+
 from django_filters.rest_framework import DjangoFilterBackend
 
 from rest_framework import filters, status, viewsets
@@ -104,55 +110,92 @@ class CourseViewSet(viewsets.ModelViewSet):
         return super().get_permissions()
 
     def perform_create(self, serializer):
+
         try:
+
             with transaction.atomic():
+
                 course = serializer.save()
 
                 course.enrolled_students = 0
 
+                AuditService.record(
+                    actor=self.request.user,
+                    action=AuditLog.Action.CREATE,
+                    resource_type=AuditLog.Resource.COURSE,
+                    resource_id=course.pk
+                )
+
         except IntegrityError as exc:
+
             raise ValidationError({
                 "course_code": (
                     "Unable to create course. "
-                    "The course code may already exist."
+                    "Check the course code."
                 )
             }) from exc
 
     def perform_update(self, serializer):
+
         try:
+
             with transaction.atomic():
-                serializer.save()
+
+                course = serializer.save()
+
+                AuditService.record(
+                    actor=self.request.user,
+                    action=AuditLog.Action.UPDATE,
+                    resource_type=AuditLog.Resource.COURSE,
+                    resource_id=course.pk,
+                    metadata={
+                        "changed_fields": list(
+                            serializer.validated_data.keys()
+                        )
+                    }
+                )
 
         except IntegrityError as exc:
+
             raise ValidationError({
                 "course_code": (
                     "Unable to update course. "
-                    "The course code may already exist."
+                    "Check the course code."
                 )
             }) from exc
-
     def destroy(self, request, *args, **kwargs):
+
         course = self.get_object()
 
+        course_id = course.pk
+
         try:
+
             with transaction.atomic():
+
                 course.delete()
 
-        except (ProtectedError, IntegrityError):
-            return Response(
-                {
-                    "detail": (
-                        "Cannot delete this course because "
-                        "students are enrolled in it."
-                    )
-                },
-                status=status.HTTP_409_CONFLICT
-            )
+                AuditService.record(
+                    actor=request.user,
+                    action=AuditLog.Action.DELETE,
+                    resource_type=AuditLog.Resource.COURSE,
+                    resource_id=course_id
+                )
+
+        except ProtectedError as exc:
+            raise ConflictError(
+                "Cannot delete this course because "
+                "students are enrolled in it."
+            ) from exc
+
+        except IntegrityError as exc:
+            raise ConflictError(
+                "Unable to safely delete this course."
+            ) from exc
 
         return Response(
             status=status.HTTP_204_NO_CONTENT
         )
-
     @extend_schema(
         tags=["Courses"],
         summary="List students enrolled in a course",
@@ -218,14 +261,8 @@ class CourseViewSet(viewsets.ModelViewSet):
         ).first()
 
         if student is None:
-            return Response(
-                {
-                    "detail": (
-                        "No student profile is associated "
-                        "with this account."
-                    )
-                },
-                status=status.HTTP_404_NOT_FOUND
+            raise NotFound(
+                "No student profile is associated with this account."
             )
 
         serializer = AssignedCourseSerializer(
