@@ -31,7 +31,12 @@ urlpatterns = [
     path(
     "api/v1/students/",
     include("apps.students.urls")
-),
+    ),
+
+    path(
+    "api/v1/audit-logs/",
+    include("apps.audit.urls")
+    ),
 
     # API Documentation
     path(
