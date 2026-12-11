@@ -324,3 +324,71 @@ Student-Course-Management/
 
 
 Coverage results apply to the configured application source files. High coverage does not eliminate the need for security testing, concurrency testing and production deployment validation.
+
+## Web Interface
+
+SCMS includes a responsive web interface built using
+Django Templates, Bootstrap 5, JavaScript, Chart.js,
+Lucide Icons, and custom CSS.
+
+The frontend integrates with the REST API using JWT
+authentication and role-based access control.
+
+### Administrator Features
+
+- Interactive analytics dashboard
+- Student registration and management
+- Course creation and management
+- Student activation and deactivation
+- Individual and bulk course reassignment
+- Search, filtering, sorting and pagination
+- Read-only audit logs and operation details
+
+### Student Features
+
+- Secure student login
+- Personal academic profile
+- Assigned course information
+- Read-only student portal
+
+### Application Screenshots
+
+#### Login Page
+
+![Login](docs/screenshots/01-login.png)
+
+#### Administrator Dashboard
+
+![Dashboard](docs/screenshots/02-admin-dashboard.png)
+
+#### Student Management
+
+![Students](docs/screenshots/03-student-management.png)
+
+#### Student Registration
+
+![Registration](docs/screenshots/04-add-student.png)
+
+#### Course Management
+
+![Courses](docs/screenshots/05-course-management.png)
+
+#### Course Enrollment
+
+![Enrollment](docs/screenshots/06-course-enrollment.png)
+
+#### Audit Logs
+
+![Audit Logs](docs/screenshots/07-audit-logs.png)
+
+#### Student Portal
+
+![Student Portal](docs/screenshots/08-student-portal.png)
+
+#### Swagger API Documentation
+
+![Swagger](docs/screenshots/09-swagger-api.png)
+
+#### Automated Testing
+
+![Tests](docs/screenshots/10-automated-tests.png)
