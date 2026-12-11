@@ -1,0 +1,804 @@
+mysql> SOURCE F:/Student-Course-Management/sql/schema/02_verify_schema.sql
+Query OK, 0 rows affected (0.002 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
++---------------+---------------+---------------+--------------------+
+| database_name | mysql_version | character_set | collation          |
++---------------+---------------+---------------+--------------------+
+| scms_db       | 26.10.0       | utf8mb4       | utf8mb4_unicode_ci |
++---------------+---------------+---------------+--------------------+
+1 row in set (0.002 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
++----------------------------------+
+| Tables_in_scms_db                |
++----------------------------------+
+| audit_logs                       |
+| auth_group                       |
+| auth_group_permissions           |
+| auth_permission                  |
+| courses                          |
+| django_admin_log                 |
+| django_content_type              |
+| django_migrations                |
+| django_session                   |
+| students                         |
+| token_blacklist_blacklistedtoken |
+| token_blacklist_outstandingtoken |
+| users                            |
+| users_groups                     |
+| users_user_permissions           |
+| vw_active_students               |
+| vw_audit_summary                 |
+| vw_course_enrollment             |
+| vw_monthly_registrations         |
+| vw_student_details               |
++----------------------------------+
+20 rows in set (0.011 sec)
+
+Query OK, 0 rows affected (0.003 sec)
+
++----------------------------------+--------+--------------------+------------+
+| TABLE_NAME                       | ENGINE | TABLE_COLLATION    | TABLE_ROWS |
++----------------------------------+--------+--------------------+------------+
+| audit_logs                       | InnoDB | utf8mb4_unicode_ci |          0 |
+| auth_group                       | InnoDB | utf8mb4_unicode_ci |          0 |
+| auth_group_permissions           | InnoDB | utf8mb4_unicode_ci |          0 |
+| auth_permission                  | InnoDB | utf8mb4_unicode_ci |         44 |
+| courses                          | InnoDB | utf8mb4_unicode_ci |          4 |
+| django_admin_log                 | InnoDB | utf8mb4_unicode_ci |          5 |
+| django_content_type              | InnoDB | utf8mb4_unicode_ci |         11 |
+| django_migrations                | InnoDB | utf8mb4_unicode_ci |         35 |
+| django_session                   | InnoDB | utf8mb4_unicode_ci |          1 |
+| students                         | InnoDB | utf8mb4_unicode_ci |          2 |
+| token_blacklist_blacklistedtoken | InnoDB | utf8mb4_unicode_ci |          0 |
+| token_blacklist_outstandingtoken | InnoDB | utf8mb4_unicode_ci |          7 |
+| users                            | InnoDB | utf8mb4_unicode_ci |          3 |
+| users_groups                     | InnoDB | utf8mb4_unicode_ci |          0 |
+| users_user_permissions           | InnoDB | utf8mb4_unicode_ci |          0 |
+| vw_active_students               | NULL   | NULL               |       NULL |
+| vw_audit_summary                 | NULL   | NULL               |       NULL |
+| vw_course_enrollment             | NULL   | NULL               |       NULL |
+| vw_monthly_registrations         | NULL   | NULL               |       NULL |
+| vw_student_details               | NULL   | NULL               |       NULL |
++----------------------------------+--------+--------------------+------------+
+20 rows in set (0.123 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++--------------+--------------+------+-----+---------+----------------+
+| Field        | Type         | Null | Key | Default | Extra          |
++--------------+--------------+------+-----+---------+----------------+
+| password     | varchar(128) | NO   |     | NULL    |                |
+| last_login   | datetime(6)  | YES  |     | NULL    |                |
+| is_superuser | tinyint(1)   | NO   |     | NULL    |                |
+| user_id      | bigint       | NO   | PRI | NULL    | auto_increment |
+| email        | varchar(254) | NO   | UNI | NULL    |                |
+| role         | varchar(20)  | NO   |     | NULL    |                |
+| is_active    | tinyint(1)   | NO   |     | NULL    |                |
+| is_staff     | tinyint(1)   | NO   |     | NULL    |                |
+| date_joined  | datetime(6)  | NO   |     | NULL    |                |
++--------------+--------------+------+-----+---------+----------------+
+9 rows in set (0.016 sec)
+
++-------------+--------------+------+-----+---------+----------------+
+| Field       | Type         | Null | Key | Default | Extra          |
++-------------+--------------+------+-----+---------+----------------+
+| student_id  | bigint       | NO   | PRI | NULL    | auto_increment |
+| roll_number | varchar(30)  | NO   | UNI | NULL    |                |
+| full_name   | varchar(150) | NO   | MUL | NULL    |                |
+| phone       | varchar(16)  | NO   |     | NULL    |                |
+| created_at  | datetime(6)  | NO   | MUL | NULL    |                |
+| updated_at  | datetime(6)  | NO   |     | NULL    |                |
+| course_id   | bigint       | NO   | MUL | NULL    |                |
+| user_id     | bigint       | NO   | UNI | NULL    |                |
++-------------+--------------+------+-----+---------+----------------+
+8 rows in set (0.011 sec)
+
++-----------------+--------------+------+-----+---------+----------------+
+| Field           | Type         | Null | Key | Default | Extra          |
++-----------------+--------------+------+-----+---------+----------------+
+| course_id       | bigint       | NO   | PRI | NULL    | auto_increment |
+| course_name     | varchar(150) | NO   | MUL | NULL    |                |
+| course_code     | varchar(20)  | NO   | UNI | NULL    |                |
+| course_duration | int unsigned | NO   |     | NULL    |                |
+| created_at      | datetime(6)  | NO   |     | NULL    |                |
+| updated_at      | datetime(6)  | NO   |     | NULL    |                |
++-----------------+--------------+------+-----+---------+----------------+
+6 rows in set (0.011 sec)
+
++-------------------+-----------------+------+-----+---------+----------------+
+| Field             | Type            | Null | Key | Default | Extra          |
++-------------------+-----------------+------+-----+---------+----------------+
+| audit_id          | bigint          | NO   | PRI | NULL    | auto_increment |
+| actor_id_snapshot | bigint unsigned | YES  |     | NULL    |                |
+| action            | varchar(30)     | NO   | MUL | NULL    |                |
+| resource_type     | varchar(30)     | NO   | MUL | NULL    |                |
+| resource_id       | bigint unsigned | YES  |     | NULL    |                |
+| metadata          | json            | NO   |     | NULL    |                |
+| created_at        | datetime(6)     | NO   | MUL | NULL    |                |
+| actor_id          | bigint          | YES  | MUL | NULL    |                |
++-------------------+-----------------+------+-----+---------+----------------+
+8 rows in set (0.010 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++-------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
++-------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| users | CREATE TABLE `users` (
+  `password` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `last_login` datetime(6) DEFAULT NULL,
+  `is_superuser` tinyint(1) NOT NULL,
+  `user_id` bigint NOT NULL AUTO_INCREMENT,
+  `email` varchar(254) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `role` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `is_staff` tinyint(1) NOT NULL,
+  `date_joined` datetime(6) NOT NULL,
+  PRIMARY KEY (`user_id`),
+  UNIQUE KEY `email` (`email`),
+  CONSTRAINT `users_valid_role` CHECK ((`role` in (_utf8mb4'ADMIN',_utf8mb4'STUDENT')))
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci |
++-------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.004 sec)
+
++----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table    | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
++----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| students | CREATE TABLE `students` (
+  `student_id` bigint NOT NULL AUTO_INCREMENT,
+  `roll_number` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `full_name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `phone` varchar(16) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `updated_at` datetime(6) NOT NULL,
+  `course_id` bigint NOT NULL,
+  `user_id` bigint NOT NULL,
+  PRIMARY KEY (`student_id`),
+  UNIQUE KEY `roll_number` (`roll_number`),
+  UNIQUE KEY `user_id` (`user_id`),
+  KEY `students_course_id_3897462d_fk_courses_course_id` (`course_id`),
+  KEY `students_name_idx` (`full_name`),
+  KEY `students_created_idx` (`created_at`),
+  CONSTRAINT `students_course_id_3897462d_fk_courses_course_id` FOREIGN KEY (`course_id`) REFERENCES `courses` (`course_id`),
+  CONSTRAINT `students_user_id_42864fc9_fk_users_user_id` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci |
++----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.006 sec)
+
++---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table   | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
++---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| courses | CREATE TABLE `courses` (
+  `course_id` bigint NOT NULL AUTO_INCREMENT,
+  `course_name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `course_code` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `course_duration` int unsigned NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `updated_at` datetime(6) NOT NULL,
+  PRIMARY KEY (`course_id`),
+  UNIQUE KEY `course_code` (`course_code`),
+  KEY `courses_name_idx` (`course_name`),
+  CONSTRAINT `courses_chk_1` CHECK ((`course_duration` >= 0)),
+  CONSTRAINT `courses_positive_duration` CHECK ((`course_duration` >= 1))
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci |
++---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.008 sec)
+
++------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table      | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
++------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| audit_logs | CREATE TABLE `audit_logs` (
+  `audit_id` bigint NOT NULL AUTO_INCREMENT,
+  `actor_id_snapshot` bigint unsigned DEFAULT NULL,
+  `action` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `resource_type` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `resource_id` bigint unsigned DEFAULT NULL,
+  `metadata` json NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `actor_id` bigint DEFAULT NULL,
+  PRIMARY KEY (`audit_id`),
+  KEY `audit_logs_actor_id_303d1495_fk_users_user_id` (`actor_id`),
+  KEY `audit_resource_idx` (`resource_type`,`resource_id`),
+  KEY `audit_action_time_idx` (`action`,`created_at`),
+  KEY `audit_created_idx` (`created_at`),
+  CONSTRAINT `audit_logs_actor_id_303d1495_fk_users_user_id` FOREIGN KEY (`actor_id`) REFERENCES `users` (`user_id`),
+  CONSTRAINT `audit_logs_chk_1` CHECK ((`actor_id_snapshot` >= 0)),
+  CONSTRAINT `audit_logs_chk_2` CHECK ((`resource_id` >= 0))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci |
++------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.006 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++------------+------------------+-------------------+-----------------+-------------+----------------+------------+----------------+
+| TABLE_NAME | ORDINAL_POSITION | COLUMN_NAME       | COLUMN_TYPE     | IS_NULLABLE | COLUMN_DEFAULT | COLUMN_KEY | EXTRA          |
++------------+------------------+-------------------+-----------------+-------------+----------------+------------+----------------+
+| audit_logs |                1 | audit_id          | bigint          | NO          | NULL           | PRI        | auto_increment |
+| audit_logs |                2 | actor_id_snapshot | bigint unsigned | YES         | NULL           |            |                |
+| audit_logs |                3 | action            | varchar(30)     | NO          | NULL           | MUL        |                |
+| audit_logs |                4 | resource_type     | varchar(30)     | NO          | NULL           | MUL        |                |
+| audit_logs |                5 | resource_id       | bigint unsigned | YES         | NULL           |            |                |
+| audit_logs |                6 | metadata          | json            | NO          | NULL           |            |                |
+| audit_logs |                7 | created_at        | datetime(6)     | NO          | NULL           | MUL        |                |
+| audit_logs |                8 | actor_id          | bigint          | YES         | NULL           | MUL        |                |
+| courses    |                1 | course_id         | bigint          | NO          | NULL           | PRI        | auto_increment |
+| courses    |                2 | course_name       | varchar(150)    | NO          | NULL           | MUL        |                |
+| courses    |                3 | course_code       | varchar(20)     | NO          | NULL           | UNI        |                |
+| courses    |                4 | course_duration   | int unsigned    | NO          | NULL           |            |                |
+| courses    |                5 | created_at        | datetime(6)     | NO          | NULL           |            |                |
+| courses    |                6 | updated_at        | datetime(6)     | NO          | NULL           |            |                |
+| students   |                1 | student_id        | bigint          | NO          | NULL           | PRI        | auto_increment |
+| students   |                2 | roll_number       | varchar(30)     | NO          | NULL           | UNI        |                |
+| students   |                3 | full_name         | varchar(150)    | NO          | NULL           | MUL        |                |
+| students   |                4 | phone             | varchar(16)     | NO          | NULL           |            |                |
+| students   |                5 | created_at        | datetime(6)     | NO          | NULL           | MUL        |                |
+| students   |                6 | updated_at        | datetime(6)     | NO          | NULL           |            |                |
+| students   |                7 | course_id         | bigint          | NO          | NULL           | MUL        |                |
+| students   |                8 | user_id           | bigint          | NO          | NULL           | UNI        |                |
+| users      |                1 | password          | varchar(128)    | NO          | NULL           |            |                |
+| users      |                2 | last_login        | datetime(6)     | YES         | NULL           |            |                |
+| users      |                3 | is_superuser      | tinyint(1)      | NO          | NULL           |            |                |
+| users      |                4 | user_id           | bigint          | NO          | NULL           | PRI        | auto_increment |
+| users      |                5 | email             | varchar(254)    | NO          | NULL           | UNI        |                |
+| users      |                6 | role              | varchar(20)     | NO          | NULL           |            |                |
+| users      |                7 | is_active         | tinyint(1)      | NO          | NULL           |            |                |
+| users      |                8 | is_staff          | tinyint(1)      | NO          | NULL           |            |                |
+| users      |                9 | date_joined       | datetime(6)     | NO          | NULL           |            |                |
++------------+------------------+-------------------+-----------------+-------------+----------------+------------+----------------+
+31 rows in set (0.014 sec)
+
+mysql> SOURCE F:/Student-Course-Management/sql/schema/03_verify_constraints.sql
+Query OK, 0 rows affected (0.002 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
++------------+--------------------------------------------------+-----------------+
+| TABLE_NAME | CONSTRAINT_NAME                                  | CONSTRAINT_TYPE |
++------------+--------------------------------------------------+-----------------+
+| audit_logs | audit_logs_chk_1                                 | CHECK           |
+| audit_logs | audit_logs_chk_2                                 | CHECK           |
+| audit_logs | audit_logs_actor_id_303d1495_fk_users_user_id    | FOREIGN KEY     |
+| audit_logs | PRIMARY                                          | PRIMARY KEY     |
+| courses    | courses_chk_1                                    | CHECK           |
+| courses    | courses_positive_duration                        | CHECK           |
+| courses    | PRIMARY                                          | PRIMARY KEY     |
+| courses    | course_code                                      | UNIQUE          |
+| students   | students_course_id_3897462d_fk_courses_course_id | FOREIGN KEY     |
+| students   | students_user_id_42864fc9_fk_users_user_id       | FOREIGN KEY     |
+| students   | PRIMARY                                          | PRIMARY KEY     |
+| students   | roll_number                                      | UNIQUE          |
+| students   | user_id                                          | UNIQUE          |
+| users      | users_valid_role                                 | CHECK           |
+| users      | PRIMARY                                          | PRIMARY KEY     |
+| users      | email                                            | UNIQUE          |
++------------+--------------------------------------------------+-----------------+
+16 rows in set (0.009 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++----------------------------------+-------------+-----------------+
+| TABLE_NAME                       | COLUMN_NAME | CONSTRAINT_NAME |
++----------------------------------+-------------+-----------------+
+| audit_logs                       | audit_id    | PRIMARY         |
+| auth_group                       | id          | PRIMARY         |
+| auth_group_permissions           | id          | PRIMARY         |
+| auth_permission                  | id          | PRIMARY         |
+| courses                          | course_id   | PRIMARY         |
+| django_admin_log                 | id          | PRIMARY         |
+| django_content_type              | id          | PRIMARY         |
+| django_migrations                | id          | PRIMARY         |
+| django_session                   | session_key | PRIMARY         |
+| students                         | student_id  | PRIMARY         |
+| token_blacklist_blacklistedtoken | id          | PRIMARY         |
+| token_blacklist_outstandingtoken | id          | PRIMARY         |
+| users                            | user_id     | PRIMARY         |
+| users_groups                     | id          | PRIMARY         |
+| users_user_permissions           | id          | PRIMARY         |
++----------------------------------+-------------+-----------------+
+15 rows in set (0.014 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++----------------------------------+-----------------+----------------------------------+---------------+-----------------------------------------------------------+-------------+-------------+
+| child_table                      | child_column    | parent_table                     | parent_column | CONSTRAINT_NAME                                           | UPDATE_RULE | DELETE_RULE |
++----------------------------------+-----------------+----------------------------------+---------------+-----------------------------------------------------------+-------------+-------------+
+| audit_logs                       | actor_id        | users                            | user_id       | audit_logs_actor_id_303d1495_fk_users_user_id             | NO ACTION   | NO ACTION   |
+| auth_group_permissions           | group_id        | auth_group                       | id            | auth_group_permissions_group_id_b120cbf9_fk_auth_group_id | NO ACTION   | NO ACTION   |
+| auth_group_permissions           | permission_id   | auth_permission                  | id            | auth_group_permissio_permission_id_84c5c92e_fk_auth_perm  | NO ACTION   | NO ACTION   |
+| auth_permission                  | content_type_id | django_content_type              | id            | auth_permission_content_type_id_2f476e4b_fk_django_co     | NO ACTION   | NO ACTION   |
+| django_admin_log                 | content_type_id | django_content_type              | id            | django_admin_log_content_type_id_c4bce8eb_fk_django_co    | NO ACTION   | NO ACTION   |
+| django_admin_log                 | user_id         | users                            | user_id       | django_admin_log_user_id_c564eba6_fk_users_user_id        | NO ACTION   | NO ACTION   |
+| students                         | course_id       | courses                          | course_id     | students_course_id_3897462d_fk_courses_course_id          | NO ACTION   | NO ACTION   |
+| students                         | user_id         | users                            | user_id       | students_user_id_42864fc9_fk_users_user_id                | NO ACTION   | NO ACTION   |
+| token_blacklist_blacklistedtoken | token_id        | token_blacklist_outstandingtoken | id            | token_blacklist_blacklistedtoken_token_id_3cc7fe56_fk     | NO ACTION   | NO ACTION   |
+| token_blacklist_outstandingtoken | user_id         | users                            | user_id       | token_blacklist_outs_user_id_83bc629a_fk_users_use        | NO ACTION   | NO ACTION   |
+| users_groups                     | group_id        | auth_group                       | id            | users_groups_group_id_2f3517aa_fk_auth_group_id           | NO ACTION   | NO ACTION   |
+| users_groups                     | user_id         | users                            | user_id       | users_groups_user_id_f500bee5_fk_users_user_id            | NO ACTION   | NO ACTION   |
+| users_user_permissions           | permission_id   | auth_permission                  | id            | users_user_permissio_permission_id_6d08dcd2_fk_auth_perm  | NO ACTION   | NO ACTION   |
+| users_user_permissions           | user_id         | users                            | user_id       | users_user_permissions_user_id_92473840_fk_users_user_id  | NO ACTION   | NO ACTION   |
++----------------------------------+-----------------+----------------------------------+---------------+-----------------------------------------------------------+-------------+-------------+
+14 rows in set (0.034 sec)
+
+Query OK, 0 rows affected (0.004 sec)
+
++----------------------------------+-------------------------------------------------------------+-----------------+
+| TABLE_NAME                       | CONSTRAINT_NAME                                             | COLUMN_NAME     |
++----------------------------------+-------------------------------------------------------------+-----------------+
+| auth_group                       | name                                                        | name            |
+| auth_group_permissions           | auth_group_permissions_group_id_permission_id_0cd325b0_uniq | group_id        |
+| auth_group_permissions           | auth_group_permissions_group_id_permission_id_0cd325b0_uniq | permission_id   |
+| auth_permission                  | auth_permission_content_type_id_codename_01ab375a_uniq      | content_type_id |
+| auth_permission                  | auth_permission_content_type_id_codename_01ab375a_uniq      | codename        |
+| courses                          | course_code                                                 | course_code     |
+| django_content_type              | django_content_type_app_label_model_76bd3d3b_uniq           | app_label       |
+| django_content_type              | django_content_type_app_label_model_76bd3d3b_uniq           | model           |
+| students                         | roll_number                                                 | roll_number     |
+| students                         | user_id                                                     | user_id         |
+| token_blacklist_blacklistedtoken | token_id                                                    | token_id        |
+| token_blacklist_outstandingtoken | token_blacklist_outstandingtoken_jti_hex_d9bdf6f7_uniq      | jti             |
+| users                            | email                                                       | email           |
+| users_groups                     | users_groups_user_id_group_id_fc7788e8_uniq                 | user_id         |
+| users_groups                     | users_groups_user_id_group_id_fc7788e8_uniq                 | group_id        |
+| users_user_permissions           | users_user_permissions_user_id_permission_id_3b86cbdf_uniq  | user_id         |
+| users_user_permissions           | users_user_permissions_user_id_permission_id_3b86cbdf_uniq  | permission_id   |
++----------------------------------+-------------------------------------------------------------+-----------------+
+17 rows in set (0.031 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++------------------+---------------------------+-----------------------------------------------------+
+| TABLE_NAME       | CONSTRAINT_NAME           | CHECK_CLAUSE                                        |
++------------------+---------------------------+-----------------------------------------------------+
+| audit_logs       | audit_logs_chk_1          | (`actor_id_snapshot` >= 0)                          |
+| audit_logs       | audit_logs_chk_2          | (`resource_id` >= 0)                                |
+| courses          | courses_chk_1             | (`course_duration` >= 0)                            |
+| courses          | courses_positive_duration | (`course_duration` >= 1)                            |
+| django_admin_log | django_admin_log_chk_1    | (`action_flag` >= 0)                                |
+| users            | users_valid_role          | (`role` in (_utf8mb4\'ADMIN\',_utf8mb4\'STUDENT\')) |
++------------------+---------------------------+-----------------------------------------------------+
+6 rows in set (0.023 sec)
+
+mysql> SOURCE F:/Student-Course-Management/sql/schema/04_verify_indexes.sql
+Query OK, 0 rows affected (0.002 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
++-------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table | Non_unique | Key_name | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++-------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| users |          0 | PRIMARY  |            1 | user_id     | A         |           3 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| users |          0 | email    |            1 | email       | A         |           3 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++-------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+2 rows in set (0.043 sec)
+
++----------+------------+--------------------------------------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table    | Non_unique | Key_name                                         | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++----------+------------+--------------------------------------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| students |          0 | PRIMARY                                          |            1 | student_id  | A         |           2 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| students |          0 | roll_number                                      |            1 | roll_number | A         |           2 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| students |          0 | user_id                                          |            1 | user_id     | A         |           2 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| students |          1 | students_course_id_3897462d_fk_courses_course_id |            1 | course_id   | A         |           2 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| students |          1 | students_name_idx                                |            1 | full_name   | A         |           1 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| students |          1 | students_created_idx                             |            1 | created_at  | A         |           2 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++----------+------------+--------------------------------------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+6 rows in set (0.017 sec)
+
++---------+------------+------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table   | Non_unique | Key_name         | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++---------+------------+------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| courses |          0 | PRIMARY          |            1 | course_id   | A         |           4 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| courses |          0 | course_code      |            1 | course_code | A         |           4 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| courses |          1 | courses_name_idx |            1 | course_name | A         |           4 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++---------+------------+------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+3 rows in set (0.013 sec)
+
++------------+------------+-----------------------------------------------+--------------+---------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table      | Non_unique | Key_name                                      | Seq_in_index | Column_name   | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++------------+------------+-----------------------------------------------+--------------+---------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| audit_logs |          0 | PRIMARY                                       |            1 | audit_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| audit_logs |          1 | audit_logs_actor_id_303d1495_fk_users_user_id |            1 | actor_id      | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| audit_logs |          1 | audit_resource_idx                            |            1 | resource_type | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| audit_logs |          1 | audit_resource_idx                            |            2 | resource_id   | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| audit_logs |          1 | audit_action_time_idx                         |            1 | action        | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| audit_logs |          1 | audit_action_time_idx                         |            2 | created_at    | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| audit_logs |          1 | audit_created_idx                             |            1 | created_at    | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++------------+------------+-----------------------------------------------+--------------+---------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+7 rows in set (0.012 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++------------+--------------------------------------------------+------------+--------------+---------------+------------+-------------+
+| TABLE_NAME | INDEX_NAME                                       | NON_UNIQUE | SEQ_IN_INDEX | COLUMN_NAME   | INDEX_TYPE | CARDINALITY |
++------------+--------------------------------------------------+------------+--------------+---------------+------------+-------------+
+| audit_logs | audit_action_time_idx                            |          1 |            1 | action        | BTREE      |           0 |
+| audit_logs | audit_action_time_idx                            |          1 |            2 | created_at    | BTREE      |           0 |
+| audit_logs | audit_created_idx                                |          1 |            1 | created_at    | BTREE      |           0 |
+| audit_logs | audit_logs_actor_id_303d1495_fk_users_user_id    |          1 |            1 | actor_id      | BTREE      |           0 |
+| audit_logs | audit_resource_idx                               |          1 |            1 | resource_type | BTREE      |           0 |
+| audit_logs | audit_resource_idx                               |          1 |            2 | resource_id   | BTREE      |           0 |
+| audit_logs | PRIMARY                                          |          0 |            1 | audit_id      | BTREE      |           0 |
+| courses    | course_code                                      |          0 |            1 | course_code   | BTREE      |           4 |
+| courses    | courses_name_idx                                 |          1 |            1 | course_name   | BTREE      |           4 |
+| courses    | PRIMARY                                          |          0 |            1 | course_id     | BTREE      |           4 |
+| students   | PRIMARY                                          |          0 |            1 | student_id    | BTREE      |           2 |
+| students   | roll_number                                      |          0 |            1 | roll_number   | BTREE      |           2 |
+| students   | students_course_id_3897462d_fk_courses_course_id |          1 |            1 | course_id     | BTREE      |           2 |
+| students   | students_created_idx                             |          1 |            1 | created_at    | BTREE      |           2 |
+| students   | students_name_idx                                |          1 |            1 | full_name     | BTREE      |           1 |
+| students   | user_id                                          |          0 |            1 | user_id       | BTREE      |           2 |
+| users      | email                                            |          0 |            1 | email         | BTREE      |           3 |
+| users      | PRIMARY                                          |          0 |            1 | user_id       | BTREE      |           3 |
++------------+--------------------------------------------------+------------+--------------+---------------+------------+-------------+
+18 rows in set (0.016 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++--------------------------------------------------------------------+
+| EXPLAIN                                                            |
++--------------------------------------------------------------------+
+| -> Zero rows (no matching row in const table)  (cost=0..0 rows=0)
+ |
++--------------------------------------------------------------------+
+1 row in set, 1 warning (0.003 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
++--------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                            |
++--------------------------------------------------------------------------------------------------------------------+
+| -> Index lookup on s using students_course_id_3897462d_fk_courses_course_id (course_id = '1')  (cost=0.35 rows=1)
+ |
++--------------------------------------------------------------------------------------------------------------------+
+1 row in set, 1 warning (0.003 sec)
+
+Query OK, 0 rows affected (0.003 sec)
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                      |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Filter: (students.created_at >= <cache>((utc_timestamp() - interval 6 month)))  (cost=0.45 rows=2)
+    -> Covering index scan on students using students_created_idx  (cost=0.45 rows=2)
+ |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set, 1 warning (0.005 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                    |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Limit: 10 row(s)  (cost=0.35 rows=1)
+    -> Sort: audit_logs.created_at DESC, audit_logs.audit_id DESC, limit input to 10 row(s) per chunk  (cost=0.35 rows=1)
+        -> Table scan on audit_logs  (cost=0.35 rows=1)
+ |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set, 1 warning (0.006 sec)
+
+mysql> SOURCE F:/Student-Course-Management/sql/views/02_verify_views.sql
+Query OK, 0 rows affected (0.002 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
++--------------------------+------------+
+| Tables_in_scms_db        | Table_type |
++--------------------------+------------+
+| vw_active_students       | VIEW       |
+| vw_audit_summary         | VIEW       |
+| vw_course_enrollment     | VIEW       |
+| vw_monthly_registrations | VIEW       |
+| vw_student_details       | VIEW       |
++--------------------------+------------+
+5 rows in set (0.009 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++--------------------------+--------------+---------------+
+| TABLE_NAME               | IS_UPDATABLE | SECURITY_TYPE |
++--------------------------+--------------+---------------+
+| vw_active_students       | YES          | INVOKER       |
+| vw_audit_summary         | NO           | INVOKER       |
+| vw_course_enrollment     | NO           | INVOKER       |
+| vw_monthly_registrations | NO           | INVOKER       |
+| vw_student_details       | YES          | INVOKER       |
++--------------------------+--------------+---------------+
+5 rows in set (0.008 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++------------+-------------+--------------+-----------+-----------+------------------------+-------------+-----------------+----------------------------+----------------------------+
+| student_id | roll_number | full_name    | is_active | course_id | course_name            | course_code | course_duration | created_at                 | updated_at                 |
++------------+-------------+--------------+-----------+-----------+------------------------+-------------+-----------------+----------------------------+----------------------------+
+|          1 | 1           | Aditya Pawar |         1 |         3 | Data Science           | DS101       |               4 | 2026-12-09 13:11:58.958873 | 2026-12-09 13:11:58.958892 |
+|          2 | PY001       | Aditya Pawar |         1 |         2 | Full Stack Development | FSD101      |               6 | 2026-12-10 13:04:33.859261 | 2026-12-10 13:14:06.206718 |
++------------+-------------+--------------+-----------+-----------+------------------------+-------------+-----------------+----------------------------+----------------------------+
+2 rows in set (0.004 sec)
+
+Query OK, 0 rows affected (0.003 sec)
+
++-----------+-------------------------+-------------+-----------------+----------------+-----------------+-------------------+
+| course_id | course_name             | course_code | course_duration | total_students | active_students | inactive_students |
++-----------+-------------------------+-------------+-----------------+----------------+-----------------+-------------------+
+|         3 | Data Science            | DS101       |               4 |              1 |               1 |                 0 |
+|         2 | Full Stack Development  | FSD101      |               6 |              1 |               1 |                 0 |
+|         4 | Artificial Intelligence | AI101       |               6 |              0 |               0 |                 0 |
+|         1 | Python Programming      | PY101       |               3 |              0 |               0 |                 0 |
++-----------+-------------------------+-------------+-----------------+----------------+-----------------+-------------------+
+4 rows in set (0.009 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++------------+-------------+--------------+-----------+------------------------+-------------+----------------------------+
+| student_id | roll_number | full_name    | course_id | course_name            | course_code | created_at                 |
++------------+-------------+--------------+-----------+------------------------+-------------+----------------------------+
+|          1 | 1           | Aditya Pawar |         3 | Data Science           | DS101       | 2026-12-09 13:11:58.958873 |
+|          2 | PY001       | Aditya Pawar |         2 | Full Stack Development | FSD101      | 2026-12-10 13:04:33.859261 |
++------------+-------------+--------------+-----------+------------------------+-------------+----------------------------+
+2 rows in set (0.006 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++---------+----------------+
+| month   | total_students |
++---------+----------------+
+| 2026-12 |              2 |
++---------+----------------+
+1 row in set (0.004 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Empty set (0.004 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
++-----------------+---------------+-------------+
+| actual_students | view_students | test_result |
++-----------------+---------------+-------------+
+|               2 |             2 | PASS        |
++-----------------+---------------+-------------+
+1 row in set (0.007 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++----------------+--------------+-------------+
+| actual_courses | view_courses | test_result |
++----------------+--------------+-------------+
+|              4 |            4 | PASS        |
++----------------+--------------+-------------+
+1 row in set (0.009 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
++-----------------+-------------------+-------------+
+| actual_students | reported_students | test_result |
++-----------------+-------------------+-------------+
+|               2 |                 2 | PASS        |
++-----------------+-------------------+-------------+
+1 row in set (0.005 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++------------------------+----------------------+-------------+
+| actual_active_students | view_active_students | test_result |
++------------------------+----------------------+-------------+
+|                      2 |                    2 | PASS        |
++------------------------+----------------------+-------------+
+1 row in set (0.007 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
+Empty set (0.005 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
++-------------+
+| test_result |
++-------------+
+| PASS        |
++-------------+
+1 row in set (0.004 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
++-------------+
+| test_result |
++-------------+
+| PASS        |
++-------------+
+1 row in set (0.003 sec)
+
+mysql> SOURCE F:/Student-Course-Management/sql/procedures/06_verify_procedures.sql
+Query OK, 0 rows affected (0.002 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
++----------------------------------+--------------+-------------------+---------------+---------------------+---------------------+
+| ROUTINE_NAME                     | ROUTINE_TYPE | SQL_DATA_ACCESS   | SECURITY_TYPE | CREATED             | LAST_ALTERED        |
++----------------------------------+--------------+-------------------+---------------+---------------------+---------------------+
+| sp_bulk_reassign_students        | PROCEDURE    | MODIFIES SQL DATA | INVOKER       | 2026-12-11 15:35:35 | 2026-12-11 15:35:35 |
+| sp_get_all_students              | PROCEDURE    | READS SQL DATA    | INVOKER       | 2026-12-11 14:28:46 | 2026-12-11 14:28:46 |
+| sp_get_course_enrollment         | PROCEDURE    | READS SQL DATA    | INVOKER       | 2026-12-11 14:30:15 | 2026-12-11 14:30:15 |
+| sp_get_dashboard_stats           | PROCEDURE    | READS SQL DATA    | INVOKER       | 2026-12-11 14:32:39 | 2026-12-11 14:32:39 |
+| sp_get_students_by_course        | PROCEDURE    | READS SQL DATA    | INVOKER       | 2026-12-11 14:28:46 | 2026-12-11 14:28:46 |
+| sp_get_student_by_id             | PROCEDURE    | READS SQL DATA    | INVOKER       | 2026-12-11 14:28:46 | 2026-12-11 14:28:46 |
+| sp_reassign_student_course       | PROCEDURE    | MODIFIES SQL DATA | INVOKER       | 2026-12-11 15:35:35 | 2026-12-11 15:35:35 |
+| sp_search_students               | PROCEDURE    | READS SQL DATA    | INVOKER       | 2026-12-11 14:28:46 | 2026-12-11 14:28:46 |
+| sp_validate_student_registration | PROCEDURE    | READS SQL DATA    | INVOKER       | 2026-12-11 14:33:30 | 2026-12-11 14:33:30 |
++----------------------------------+--------------+-------------------+---------------+---------------------+---------------------+
+9 rows in set (0.008 sec)
+
+Query OK, 0 rows affected (0.003 sec)
+
++------------------+-------------+
+| total_procedures | test_result |
++------------------+-------------+
+|                9 | PASS        |
++------------------+-------------+
+1 row in set (0.011 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
++----------------------------------+------------------+----------------+-----------------+----------------+
+| procedure_name                   | ORDINAL_POSITION | PARAMETER_MODE | PARAMETER_NAME  | DTD_IDENTIFIER |
++----------------------------------+------------------+----------------+-----------------+----------------+
+| sp_bulk_reassign_students        |                1 | IN             | p_student_ids   | json           |
+| sp_bulk_reassign_students        |                2 | IN             | p_new_course_id | bigint         |
+| sp_bulk_reassign_students        |                3 | IN             | p_actor_id      | bigint         |
+| sp_get_course_enrollment         |                1 | IN             | p_course_id     | bigint         |
+| sp_get_students_by_course        |                1 | IN             | p_course_id     | bigint         |
+| sp_get_student_by_id             |                1 | IN             | p_student_id    | bigint         |
+| sp_reassign_student_course       |                1 | IN             | p_student_id    | bigint         |
+| sp_reassign_student_course       |                2 | IN             | p_new_course_id | bigint         |
+| sp_reassign_student_course       |                3 | IN             | p_actor_id      | bigint         |
+| sp_search_students               |                1 | IN             | p_search_term   | varchar(150)   |
+| sp_search_students               |                2 | IN             | p_limit         | int            |
+| sp_search_students               |                3 | IN             | p_offset        | int            |
+| sp_validate_student_registration |                1 | IN             | p_email         | varchar(254)   |
+| sp_validate_student_registration |                2 | IN             | p_roll_number   | varchar(30)    |
+| sp_validate_student_registration |                3 | IN             | p_full_name     | varchar(150)   |
+| sp_validate_student_registration |                4 | IN             | p_course_id     | bigint         |
+| sp_validate_student_registration |                5 | OUT            | p_is_valid      | tinyint(1)     |
+| sp_validate_student_registration |                6 | OUT            | p_message       | varchar(255)   |
++----------------------------------+------------------+----------------+-----------------+----------------+
+18 rows in set (0.012 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++----------------------------------+---------------+-------------------+
+| ROUTINE_NAME                     | SECURITY_TYPE | SQL_DATA_ACCESS   |
++----------------------------------+---------------+-------------------+
+| sp_bulk_reassign_students        | INVOKER       | MODIFIES SQL DATA |
+| sp_get_all_students              | INVOKER       | READS SQL DATA    |
+| sp_get_course_enrollment         | INVOKER       | READS SQL DATA    |
+| sp_get_dashboard_stats           | INVOKER       | READS SQL DATA    |
+| sp_get_students_by_course        | INVOKER       | READS SQL DATA    |
+| sp_get_student_by_id             | INVOKER       | READS SQL DATA    |
+| sp_reassign_student_course       | INVOKER       | MODIFIES SQL DATA |
+| sp_search_students               | INVOKER       | READS SQL DATA    |
+| sp_validate_student_registration | INVOKER       | READS SQL DATA    |
++----------------------------------+---------------+-------------------+
+9 rows in set (0.008 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
++------------+-------------+--------------+-----------+-----------+------------------------+-------------+-----------------+----------------------------+----------------------------+
+| student_id | roll_number | full_name    | is_active | course_id | course_name            | course_code | course_duration | created_at                 | updated_at                 |
++------------+-------------+--------------+-----------+-----------+------------------------+-------------+-----------------+----------------------------+----------------------------+
+|          1 | 1           | Aditya Pawar |         1 |         3 | Data Science           | DS101       |               4 | 2026-12-09 13:11:58.958873 | 2026-12-09 13:11:58.958892 |
+|          2 | PY001       | Aditya Pawar |         1 |         2 | Full Stack Development | FSD101      |               6 | 2026-12-10 13:04:33.859261 | 2026-12-10 13:14:06.206718 |
++------------+-------------+--------------+-----------+-----------+------------------------+-------------+-----------------+----------------------------+----------------------------+
+2 rows in set (0.004 sec)
+
+Query OK, 0 rows affected (0.108 sec)
+
++------------+-------------+--------------+------------------------+-------------+
+| student_id | roll_number | full_name    | course_name            | course_code |
++------------+-------------+--------------+------------------------+-------------+
+|          1 | 1           | Aditya Pawar | Data Science           | DS101       |
+|          2 | PY001       | Aditya Pawar | Full Stack Development | FSD101      |
++------------+-------------+--------------+------------------------+-------------+
+2 rows in set (0.004 sec)
+
+Query OK, 0 rows affected (0.047 sec)
+
++-----------+-------------------------+-------------+-----------------+----------------+-----------------+-------------------+
+| course_id | course_name             | course_code | course_duration | total_students | active_students | inactive_students |
++-----------+-------------------------+-------------+-----------------+----------------+-----------------+-------------------+
+|         3 | Data Science            | DS101       |               4 |              1 |               1 |                 0 |
+|         2 | Full Stack Development  | FSD101      |               6 |              1 |               1 |                 0 |
+|         4 | Artificial Intelligence | AI101       |               6 |              0 |               0 |                 0 |
+|         1 | Python Programming      | PY101       |               3 |              0 |               0 |                 0 |
++-----------+-------------------------+-------------+-----------------+----------------+-----------------+-------------------+
+4 rows in set (0.004 sec)
+
+Query OK, 0 rows affected (0.140 sec)
+
++----------------+-----------------+-------------------+-------------------------+---------------+-----------------------+---------------+---------------------------+-----------------------------+----------------------------+
+| total_students | active_students | inactive_students | new_students_this_month | total_courses | courses_with_students | empty_courses | active_student_percentage | average_students_per_course | generated_at               |
++----------------+-----------------+-------------------+-------------------------+---------------+-----------------------+---------------+---------------------------+-----------------------------+----------------------------+
+|              2 |               2 |                 0 |                       2 |             4 |                     2 |             2 |                    100.00 |                        0.50 | 2026-12-11 10:08:13.338544 |
++----------------+-----------------+-------------------+-------------------------+---------------+-----------------------+---------------+---------------------------+-----------------------------+----------------------------+
+1 row in set (0.007 sec)
+
+Query OK, 0 rows affected (0.070 sec)
+
+mysql> SOURCE F:/Student-Course-Management/sql/tests/01_procedure_tests.sql
+Query OK, 0 rows affected (0.002 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
+Query OK, 0 rows affected, 1 warning (0.025 sec)
+
+Query OK, 0 rows affected (0.030 sec)
+
+Query OK, 0 rows affected (0.001 sec)
+
++---------+-------------------------------------+--------+
+| test_id | test_name                           | result |
++---------+-------------------------------------+--------+
+|       1 | Reject invalid student ID           | PASS   |
+|       2 | Reject NULL student ID              | PASS   |
+|       3 | Reject invalid course ID            | PASS   |
+|       4 | Reject pagination limit above 100   | PASS   |
+|       5 | Reject negative pagination offset   | PASS   |
+|       6 | Reject invalid enrollment course ID | PASS   |
+|       7 | Reject invalid registration email   | PASS   |
+|       8 | Reject missing roll number          | PASS   |
+|       9 | Reject missing student name         | PASS   |
+|      10 | Reject invalid registration course  | PASS   |
++---------+-------------------------------------+--------+
+10 rows in set (0.029 sec)
+
++-------------+--------------+--------------+
+| total_tests | passed_tests | failed_tests |
++-------------+--------------+--------------+
+|          10 |           10 |            0 |
++-------------+--------------+--------------+
+1 row in set (0.160 sec)
+
+Query OK, 0 rows affected (0.170 sec)
+
+Query OK, 0 rows affected (0.002 sec)
+
+Query OK, 0 rows affected (0.027 sec)
+
+mysql> NOTEE

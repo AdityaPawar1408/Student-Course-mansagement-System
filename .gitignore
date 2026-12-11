@@ -1,41 +1,37 @@
-
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-
-# Virtual environment
-.venv/
-venv/
-env/
-
-# Environment variables and secrets
+# Environment variables
 .env
 .env.*
 !.env.example
 
-# Django
-db.sqlite3
-db.sqlite3-journal
-media/
-staticfiles/
-*.log
+# Virtual environments
+.venv/
+venv/
 
-# Test coverage
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Django local database
+db.sqlite3
+
+# Testing and coverage
 .coverage
 .coverage.*
 htmlcov/
 coverage.xml
-
-# Test caches
 .pytest_cache/
-# Code quality
-.ruff_cache/
 
-# IDE
-.vscode/
-.idea/
+# Application logs
+logs/
+*.log
 
-# Operating system
-.DS_Store
+# Generated SQL installation files
+sql/transactions/setup/
+
+# Local database backups
+*.sql.gz
+*.dump
+
+# Operating system files
 Thumbs.db
+.DS_Store

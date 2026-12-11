@@ -1,0 +1,93 @@
+-- =====================================================
+-- Purpose: Verify database integrity constraints
+-- =====================================================
+
+USE scms_db;
+
+-- 1. All application table constraints
+
+SELECT
+    TABLE_NAME,
+    CONSTRAINT_NAME,
+    CONSTRAINT_TYPE
+FROM information_schema.TABLE_CONSTRAINTS
+WHERE TABLE_SCHEMA = DATABASE()
+AND TABLE_NAME IN (
+    'users',
+    'students',
+    'courses',
+    'audit_logs'
+)
+ORDER BY TABLE_NAME, CONSTRAINT_TYPE;
+
+-- 2. Primary key columns
+
+SELECT
+    TABLE_NAME,
+    COLUMN_NAME,
+    CONSTRAINT_NAME
+FROM information_schema.KEY_COLUMN_USAGE
+WHERE TABLE_SCHEMA = DATABASE()
+AND CONSTRAINT_NAME = 'PRIMARY'
+ORDER BY TABLE_NAME, ORDINAL_POSITION;
+
+-- 3. Foreign key relationships
+
+SELECT
+    k.TABLE_NAME AS child_table,
+    k.COLUMN_NAME AS child_column,
+    k.REFERENCED_TABLE_NAME AS parent_table,
+    k.REFERENCED_COLUMN_NAME AS parent_column,
+    k.CONSTRAINT_NAME,
+    r.UPDATE_RULE,
+    r.DELETE_RULE
+
+FROM information_schema.KEY_COLUMN_USAGE AS k
+
+INNER JOIN information_schema.REFERENTIAL_CONSTRAINTS AS r
+    ON k.CONSTRAINT_SCHEMA = r.CONSTRAINT_SCHEMA
+    AND k.CONSTRAINT_NAME = r.CONSTRAINT_NAME
+    AND k.TABLE_NAME = r.TABLE_NAME
+
+WHERE k.TABLE_SCHEMA = DATABASE()
+AND k.REFERENCED_TABLE_NAME IS NOT NULL
+
+ORDER BY k.TABLE_NAME, k.COLUMN_NAME;
+
+-- 4. Unique constraints
+
+SELECT
+    t.TABLE_NAME,
+    t.CONSTRAINT_NAME,
+    k.COLUMN_NAME
+
+FROM information_schema.TABLE_CONSTRAINTS AS t
+
+INNER JOIN information_schema.KEY_COLUMN_USAGE AS k
+    ON t.CONSTRAINT_SCHEMA = k.CONSTRAINT_SCHEMA
+    AND t.TABLE_NAME = k.TABLE_NAME
+    AND t.CONSTRAINT_NAME = k.CONSTRAINT_NAME
+
+WHERE t.TABLE_SCHEMA = DATABASE()
+AND t.CONSTRAINT_TYPE = 'UNIQUE'
+
+ORDER BY t.TABLE_NAME, t.CONSTRAINT_NAME,
+         k.ORDINAL_POSITION;
+
+-- 5. Check constraints
+
+SELECT
+    t.TABLE_NAME,
+    t.CONSTRAINT_NAME,
+    c.CHECK_CLAUSE
+
+FROM information_schema.TABLE_CONSTRAINTS AS t
+
+INNER JOIN information_schema.CHECK_CONSTRAINTS AS c
+    ON t.CONSTRAINT_SCHEMA = c.CONSTRAINT_SCHEMA
+    AND t.CONSTRAINT_NAME = c.CONSTRAINT_NAME
+
+WHERE t.TABLE_SCHEMA = DATABASE()
+AND t.CONSTRAINT_TYPE = 'CHECK'
+
+ORDER BY t.TABLE_NAME, t.CONSTRAINT_NAME;
