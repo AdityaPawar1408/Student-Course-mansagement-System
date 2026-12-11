@@ -239,23 +239,84 @@ SIMPLE_JWT = {
 SPECTACULAR_SETTINGS = {
     "TITLE": "Student and Course Management API",
 
-    "DESCRIPTION": (
-        "REST API for managing students, courses, "
-        "authentication and administrative operations."
-    ),
+    "DESCRIPTION": """
+## Student and Course Management System (SCMS)
+
+A RESTful backend application built using Django,
+Django REST Framework and MySQL.
+
+### Core Features
+
+- JWT authentication and token management
+- Role-based access control
+- Student and course management
+- Course reassignment and bulk operations
+- Transactional database operations
+- Student account activation and deactivation
+- Administrative audit logging
+- Dashboard and analytics
+- Standardized API error responses
+
+### Authentication
+
+1. Obtain tokens using the login endpoint.
+2. Click the Authorize button.
+3. Enter the JWT access token.
+4. Execute the required API operation.
+
+### Roles
+
+**Administrator:** Manages students, courses,
+audit records and dashboard analytics.
+
+**Student:** Can access their own student profile
+and assigned course.
+
+### API Version
+
+All application endpoints use the `/api/v1/` prefix.
+""",
 
     "VERSION": "1.0.0",
 
     "SERVE_INCLUDE_SCHEMA": False,
 
+    "COMPONENT_SPLIT_REQUEST": True,
+
+    "SORT_OPERATIONS": True,
+
+    "TAGS": [
+        {
+            "name": "Authentication",
+            "description": "JWT authentication and account access."
+        },
+        {
+            "name": "Courses",
+            "description": "Course management and enrollment."
+        },
+        {
+            "name": "Students",
+            "description": "Student management and account lifecycle."
+        },
+        {
+            "name": "Dashboard",
+            "description": "Administrative statistics and analytics."
+        },
+        {
+            "name": "Audit Logs",
+            "description": "Administrative operation history."
+        },
+    ],
+
     "SWAGGER_UI_SETTINGS": {
         "deepLinking": True,
         "persistAuthorization": False,
         "displayOperationId": False,
+        "displayRequestDuration": True,
         "filter": True,
+        "docExpansion": "none",
+        "defaultModelsExpandDepth": 1,
     },
-
-    "COMPONENT_SPLIT_REQUEST": True,
 }
 
 

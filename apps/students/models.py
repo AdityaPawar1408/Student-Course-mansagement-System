@@ -70,6 +70,11 @@ class Student(models.Model):
                 fields=["full_name"],
                 name="students_name_idx",
             ),
+
+            models.Index(
+                fields=["created_at"],
+                name="students_created_idx"
+              ),
         ]
 
     def clean(self):
