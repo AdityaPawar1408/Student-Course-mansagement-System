@@ -2,8 +2,43 @@ openapi: 3.0.3
 info:
   title: Student and Course Management API
   version: 1.0.0
-  description: REST API for managing students, courses, authentication and administrative
-    operations.
+  description: |2
+
+    ## Student and Course Management System (SCMS)
+
+    A RESTful backend application built using Django,
+    Django REST Framework and MySQL.
+
+    ### Core Features
+
+    - JWT authentication and token management
+    - Role-based access control
+    - Student and course management
+    - Course reassignment and bulk operations
+    - Transactional database operations
+    - Student account activation and deactivation
+    - Administrative audit logging
+    - Dashboard and analytics
+    - Standardized API error responses
+
+    ### Authentication
+
+    1. Obtain tokens using the login endpoint.
+    2. Click the Authorize button.
+    3. Enter the JWT access token.
+    4. Execute the required API operation.
+
+    ### Roles
+
+    **Administrator:** Manages students, courses,
+    audit records and dashboard analytics.
+
+    **Student:** Can access their own student profile
+    and assigned course.
+
+    ### API Version
+
+    All application endpoints use the `/api/v1/` prefix.
 paths:
   /api/v1/audit-logs/:
     get:
@@ -478,6 +513,373 @@ paths:
           description: ''
         '404':
           description: No response body
+  /api/v1/dashboard/course-enrollment/:
+    get:
+      operationId: v1_dashboard_course_enrollment_list
+      description: Returns enrollment statistics for every course, including courses
+        with no students. Enrollment includes both active and inactive student accounts.
+        Results are ordered by total enrollment in descending order.
+      summary: Retrieve course-wise enrollment
+      tags:
+      - Dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CourseEnrollment'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+              examples:
+                AuthenticationRequired:
+                  value:
+                    success: false
+                    status_code: 401
+                    error_code: authentication_failed
+                    message: Authentication is required or invalid.
+                    errors:
+                      detail: Authentication credentials were not provided.
+                  summary: Authentication required
+          description: Missing, invalid or expired authentication.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+              examples:
+                PermissionDenied:
+                  value:
+                    success: false
+                    status_code: 403
+                    error_code: permission_denied
+                    message: You do not have permission.
+                    errors:
+                      detail: Administrator access is required.
+                  summary: Permission denied
+          description: The authenticated user lacks permission.
+  /api/v1/dashboard/popular-courses/:
+    get:
+      operationId: v1_dashboard_popular_courses_list
+      description: Returns courses ranked by total enrollment, including active and
+        inactive students. Courses without students are excluded. Equal enrollment
+        counts are resolved by course name and course ID. Ranks start at one.
+      summary: Retrieve popular courses
+      parameters:
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          maximum: 50
+          minimum: 1
+          default: 5
+        description: Maximum number of ranked courses.
+      tags:
+      - Dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PopularCourse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+              examples:
+                ValidationError:
+                  value:
+                    success: false
+                    status_code: 400
+                    error_code: bad_request
+                    message: Request validation failed.
+                    errors:
+                      months:
+                      - Ensure this value is less than or equal to 24.
+                  summary: Validation error
+          description: Invalid request or query parameters.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+              examples:
+                AuthenticationRequired:
+                  value:
+                    success: false
+                    status_code: 401
+                    error_code: authentication_failed
+                    message: Authentication is required or invalid.
+                    errors:
+                      detail: Authentication credentials were not provided.
+                  summary: Authentication required
+          description: Missing, invalid or expired authentication.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+              examples:
+                PermissionDenied:
+                  value:
+                    success: false
+                    status_code: 403
+                    error_code: permission_denied
+                    message: You do not have permission.
+                    errors:
+                      detail: Administrator access is required.
+                  summary: Permission denied
+          description: The authenticated user lacks permission.
+  /api/v1/dashboard/recent-activity/:
+    get:
+      operationId: v1_dashboard_recent_activity_list
+      description: Returns recent administrative operations recorded by the application
+        audit service. Results are ordered by creation timestamp and audit ID in descending
+        order. The endpoint does not include unrecorded direct database or shell operations.
+      summary: Retrieve recent administrative activity
+      parameters:
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 10
+        description: Maximum number of recent audit records.
+      tags:
+      - Dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RecentActivity'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+              examples:
+                ValidationError:
+                  value:
+                    success: false
+                    status_code: 400
+                    error_code: bad_request
+                    message: Request validation failed.
+                    errors:
+                      months:
+                      - Ensure this value is less than or equal to 24.
+                  summary: Validation error
+          description: Invalid request or query parameters.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+              examples:
+                AuthenticationRequired:
+                  value:
+                    success: false
+                    status_code: 401
+                    error_code: authentication_failed
+                    message: Authentication is required or invalid.
+                    errors:
+                      detail: Authentication credentials were not provided.
+                  summary: Authentication required
+          description: Missing, invalid or expired authentication.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+              examples:
+                PermissionDenied:
+                  value:
+                    success: false
+                    status_code: 403
+                    error_code: permission_denied
+                    message: You do not have permission.
+                    errors:
+                      detail: Administrator access is required.
+                  summary: Permission denied
+          description: The authenticated user lacks permission.
+  /api/v1/dashboard/registration-trends/:
+    get:
+      operationId: v1_dashboard_registration_trends_retrieve
+      description: Returns chronological monthly registration counts for existing
+        student profiles. The reporting period includes the current calendar month.
+        Months without registrations are returned with zero counts. Permanently deleted
+        student profiles are not included.
+      summary: Retrieve monthly registration trends
+      parameters:
+      - in: query
+        name: months
+        schema:
+          type: integer
+          maximum: 24
+          minimum: 1
+          default: 6
+        description: Number of calendar months, including the current month.
+      tags:
+      - Dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistrationTrends'
+              examples:
+                Three-monthRegistrationReport:
+                  value:
+                    months: 3
+                    start_month: 2026-10
+                    end_month: 2026-12
+                    total_registrations: 4
+                    trends:
+                    - month: 2026-10
+                      month_label: Oct 2026
+                      total_students: 0
+                    - month: 2026-11
+                      month_label: Nov 2026
+                      total_students: 2
+                    - month: 2026-12
+                      month_label: Dec 2026
+                      total_students: 2
+                  summary: Three-month registration report
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+              examples:
+                ValidationError:
+                  value:
+                    success: false
+                    status_code: 400
+                    error_code: bad_request
+                    message: Request validation failed.
+                    errors:
+                      months:
+                      - Ensure this value is less than or equal to 24.
+                  summary: Validation error
+          description: Invalid request or query parameters.
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+              examples:
+                AuthenticationRequired:
+                  value:
+                    success: false
+                    status_code: 401
+                    error_code: authentication_failed
+                    message: Authentication is required or invalid.
+                    errors:
+                      detail: Authentication credentials were not provided.
+                  summary: Authentication required
+          description: Missing, invalid or expired authentication.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+              examples:
+                PermissionDenied:
+                  value:
+                    success: false
+                    status_code: 403
+                    error_code: permission_denied
+                    message: You do not have permission.
+                    errors:
+                      detail: Administrator access is required.
+                  summary: Permission denied
+          description: The authenticated user lacks permission.
+  /api/v1/dashboard/stats/:
+    get:
+      operationId: v1_dashboard_stats_retrieve
+      description: Returns consolidated student and course statistics for administrators,
+        including active accounts, inactive accounts, current-month registrations,
+        enrollment averages and course availability.
+      summary: Retrieve dashboard statistics
+      tags:
+      - Dashboard
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardStats'
+              examples:
+                DashboardStatistics:
+                  value:
+                    total_students: 6
+                    active_students: 4
+                    inactive_students: 2
+                    new_students_this_month: 2
+                    total_courses: 4
+                    courses_with_students: 3
+                    empty_courses: 1
+                    active_student_percentage: 66.67
+                    average_students_per_course: 1.5
+                    generated_at: '2026-12-11T06:00:00Z'
+                  summary: Dashboard statistics
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+              examples:
+                AuthenticationRequired:
+                  value:
+                    success: false
+                    status_code: 401
+                    error_code: authentication_failed
+                    message: Authentication is required or invalid.
+                    errors:
+                      detail: Authentication credentials were not provided.
+                  summary: Authentication required
+          description: Missing, invalid or expired authentication.
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIError'
+              examples:
+                PermissionDenied:
+                  value:
+                    success: false
+                    status_code: 403
+                    error_code: permission_denied
+                    message: You do not have permission.
+                    errors:
+                      detail: Administrator access is required.
+                  summary: Permission denied
+          description: The authenticated user lacks permission.
   /api/v1/students/:
     get:
       operationId: v1_students_list
@@ -782,6 +1184,25 @@ paths:
           description: No response body
 components:
   schemas:
+    APIError:
+      type: object
+      description: Common schema for handled API exceptions.
+      properties:
+        success:
+          type: boolean
+          default: false
+        status_code:
+          type: integer
+        error_code:
+          type: string
+        message:
+          type: string
+        errors: {}
+      required:
+      - error_code
+      - errors
+      - message
+      - status_code
     ActionEnum:
       enum:
       - CREATE
@@ -935,6 +1356,38 @@ components:
       - created_at
       - enrolled_students
       - updated_at
+    CourseEnrollment:
+      type: object
+      properties:
+        course_id:
+          type: integer
+          readOnly: true
+        course_name:
+          type: string
+          readOnly: true
+        course_code:
+          type: string
+          readOnly: true
+        course_duration:
+          type: integer
+          readOnly: true
+        total_students:
+          type: integer
+          readOnly: true
+        active_students:
+          type: integer
+          readOnly: true
+        inactive_students:
+          type: integer
+          readOnly: true
+      required:
+      - active_students
+      - course_code
+      - course_duration
+      - course_id
+      - course_name
+      - inactive_students
+      - total_students
     CourseRequest:
       type: object
       properties:
@@ -981,6 +1434,53 @@ components:
       - phone
       - roll_number
       - student_id
+    DashboardStats:
+      type: object
+      properties:
+        total_students:
+          type: integer
+          readOnly: true
+        active_students:
+          type: integer
+          readOnly: true
+        inactive_students:
+          type: integer
+          readOnly: true
+        new_students_this_month:
+          type: integer
+          readOnly: true
+        total_courses:
+          type: integer
+          readOnly: true
+        courses_with_students:
+          type: integer
+          readOnly: true
+        empty_courses:
+          type: integer
+          readOnly: true
+        active_student_percentage:
+          type: number
+          format: double
+          readOnly: true
+        average_students_per_course:
+          type: number
+          format: double
+          readOnly: true
+        generated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - active_student_percentage
+      - active_students
+      - average_students_per_course
+      - courses_with_students
+      - empty_courses
+      - generated_at
+      - inactive_students
+      - new_students_this_month
+      - total_courses
+      - total_students
     LoginRequest:
       type: object
       description: Authenticate a user and generate JWT tokens.
@@ -1028,6 +1528,22 @@ components:
           type: string
       required:
       - message
+    MonthlyRegistration:
+      type: object
+      properties:
+        month:
+          type: string
+          readOnly: true
+        month_label:
+          type: string
+          readOnly: true
+        total_students:
+          type: integer
+          readOnly: true
+      required:
+      - month
+      - month_label
+      - total_students
     PaginatedAuditLogList:
       type: object
       required:
@@ -1167,6 +1683,102 @@ components:
             maxLength: 0
         course_id:
           type: integer
+    PopularCourse:
+      type: object
+      properties:
+        course_id:
+          type: integer
+          readOnly: true
+        course_name:
+          type: string
+          readOnly: true
+        course_code:
+          type: string
+          readOnly: true
+        course_duration:
+          type: integer
+          readOnly: true
+        total_students:
+          type: integer
+          readOnly: true
+        active_students:
+          type: integer
+          readOnly: true
+        inactive_students:
+          type: integer
+          readOnly: true
+        rank:
+          type: integer
+          readOnly: true
+      required:
+      - active_students
+      - course_code
+      - course_duration
+      - course_id
+      - course_name
+      - inactive_students
+      - rank
+      - total_students
+    RecentActivity:
+      type: object
+      properties:
+        audit_id:
+          type: integer
+          readOnly: true
+        actor_id_snapshot:
+          type: integer
+          readOnly: true
+          nullable: true
+        action:
+          type: string
+          readOnly: true
+        resource_type:
+          type: string
+          readOnly: true
+        resource_id:
+          type: integer
+          readOnly: true
+          nullable: true
+        metadata:
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action
+      - actor_id_snapshot
+      - audit_id
+      - created_at
+      - metadata
+      - resource_id
+      - resource_type
+    RegistrationTrends:
+      type: object
+      properties:
+        months:
+          type: integer
+          readOnly: true
+        start_month:
+          type: string
+          readOnly: true
+        end_month:
+          type: string
+          readOnly: true
+        total_registrations:
+          type: integer
+          readOnly: true
+        trends:
+          type: array
+          items:
+            $ref: '#/components/schemas/MonthlyRegistration'
+          readOnly: true
+      required:
+      - end_month
+      - months
+      - start_month
+      - total_registrations
+      - trends
     ResourceTypeEnum:
       enum:
       - STUDENT
@@ -1335,3 +1947,14 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+tags:
+- name: Authentication
+  description: JWT authentication and account access.
+- name: Courses
+  description: Course management and enrollment.
+- name: Students
+  description: Student management and account lifecycle.
+- name: Dashboard
+  description: Administrative statistics and analytics.
+- name: Audit Logs
+  description: Administrative operation history.
