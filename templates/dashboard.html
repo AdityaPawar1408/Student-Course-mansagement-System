@@ -1,0 +1,307 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <div class="dashboard-eyebrow">
+            <i data-lucide="layout-dashboard"></i>
+            MANAGEMENT OVERVIEW
+        </div>
+
+        <h1 class="page-title">Dashboard</h1>
+
+        <p class="page-description">
+            Monitor students, courses and academic operations.
+        </p>
+    </div>
+
+    <button class="btn btn-primary d-flex align-items-center gap-2"
+            id="refresh-dashboard">
+        <i data-lucide="refresh-cw"></i>
+        Refresh data
+    </button>
+</div>
+
+<!-- Welcome banner -->
+
+<div class="welcome-banner mb-4">
+    <div>
+        <span class="welcome-tag">ADMIN WORKSPACE</span>
+        <h2>Welcome back, Administrator!</h2>
+        <p>
+            Everything you need to manage your academic
+            operations, all in one place.
+        </p>
+
+        <div class="d-flex gap-2 flex-wrap mt-4">
+            <a href="/students/" class="btn btn-light">
+                Manage Students
+            </a>
+
+            <a href="/courses/" class="btn btn-outline-light">
+                Manage Courses
+            </a>
+        </div>
+    </div>
+
+    <div class="welcome-art">
+        <i data-lucide="graduation-cap"></i>
+    </div>
+</div>
+
+<!-- Last updated -->
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="section-title mb-0">Overview</h2>
+
+    <span class="small text-secondary" id="last-updated">
+        Loading data...
+    </span>
+</div>
+
+<!-- Statistics -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i data-lucide="users"></i>
+            </div>
+            <div class="stat-label">Total Students</div>
+            <div class="stat-value" id="total-students">—</div>
+            <div class="stat-description">
+                All registered students
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i data-lucide="user-check"></i>
+            </div>
+            <div class="stat-label">Active Students</div>
+            <div class="stat-value" id="active-students">—</div>
+            <div class="stat-description">
+                Currently active accounts
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i data-lucide="user-x"></i>
+            </div>
+            <div class="stat-label">Inactive Students</div>
+            <div class="stat-value" id="inactive-students">—</div>
+            <div class="stat-description">
+                Deactivated accounts
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i data-lucide="book-open"></i>
+            </div>
+            <div class="stat-label">Total Courses</div>
+            <div class="stat-value" id="total-courses">—</div>
+            <div class="stat-description">
+                Available academic courses
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Secondary metrics -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <div class="mini-stat">
+            <div class="stat-icon green">
+                <i data-lucide="user-plus"></i>
+            </div>
+            <div>
+                <div class="stat-description">
+                    New Students This Month
+                </div>
+                <div class="mini-stat-value" id="new-students">—</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="mini-stat">
+            <div class="stat-icon">
+                <i data-lucide="activity"></i>
+            </div>
+            <div>
+                <div class="stat-description">Active Student Rate</div>
+                <div class="mini-stat-value" id="active-rate">—</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="mini-stat">
+            <div class="stat-icon blue">
+                <i data-lucide="chart-column"></i>
+            </div>
+            <div>
+                <div class="stat-description">Average Students / Course</div>
+                <div class="mini-stat-value" id="average-students">—</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Registration trends and status -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-xl-8">
+        <div class="surface-card h-100">
+
+            <div class="chart-header">
+                <div>
+                    <h3 class="card-heading mb-1">
+                        Registration Trends
+                    </h3>
+                    <p class="stat-description">
+                        Monthly student registrations
+                    </p>
+                </div>
+
+                <select class="form-select chart-select"
+                        id="trend-months"
+                        aria-label="Registration period">
+                    <option value="3">Last 3 months</option>
+                    <option value="6" selected>Last 6 months</option>
+                    <option value="12">Last 12 months</option>
+                </select>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="registration-chart"></canvas>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="surface-card h-100">
+
+            <h3 class="card-heading mb-1">Student Status</h3>
+
+            <p class="stat-description">
+                Active and inactive distribution
+            </p>
+
+            <div class="chart-container">
+                <canvas id="status-chart"></canvas>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Enrollment and popular courses -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-xl-7">
+        <div class="surface-card h-100">
+
+            <h3 class="card-heading mb-1">Course Enrollment</h3>
+
+            <p class="stat-description">
+                Active and inactive students by course
+            </p>
+
+            <div class="chart-container">
+                <canvas id="enrollment-chart"></canvas>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-xl-5">
+        <div class="surface-card h-100">
+
+            <h3 class="card-heading mb-1">Popular Courses</h3>
+
+            <p class="stat-description">
+                Top courses by student enrollment
+            </p>
+
+            <div id="popular-courses" class="mt-4">
+                <div class="empty-state">Loading courses...</div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Recent activity -->
+
+<div class="surface-card">
+
+    <div class="chart-header">
+
+        <div>
+            <h3 class="card-heading mb-1">Recent Activity</h3>
+            <p class="stat-description">
+                Latest recorded management operations
+            </p>
+        </div>
+
+        <a href="/audit-logs/" class="btn btn-outline-primary">
+            View All Logs
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Action</th>
+                    <th>Resource</th>
+                    <th>Resource ID</th>
+                    <th>Performed At</th>
+                </tr>
+            </thead>
+
+            <tbody id="recent-activity">
+                <tr>
+                    <td colspan="4" class="empty-state">
+                        Loading activity...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

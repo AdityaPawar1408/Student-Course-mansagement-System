@@ -1,0 +1,60 @@
+
+<header class="topbar">
+
+    <div class="d-flex align-items-center gap-3">
+
+        <button id="sidebar-toggle"
+                class="icon-button mobile-toggle"
+                aria-label="Toggle sidebar">
+            <i data-lucide="menu"></i>
+        </button>
+
+        <div class="breadcrumb-text">
+            Workspace
+            <i data-lucide="chevron-right"></i>
+            <span>Management Portal</span>
+        </div>
+
+    </div>
+
+    <div class="topbar-actions">
+
+        <span class="role-badge" id="current-role">
+            Account
+        </span>
+
+        <div class="dropdown">
+
+            <button class="profile-button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
+
+                <div class="avatar" id="user-avatar">U</div>
+
+                <div class="profile-info">
+                    <div class="profile-name" id="user-name">
+                        User
+                    </div>
+
+                    <div class="profile-role" id="user-email">
+                    </div>
+                </div>
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                <li>
+                    <button class="dropdown-item text-danger"
+                            onclick="Auth.logout()">
+                        Sign out
+                    </button>
+                </li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</header>

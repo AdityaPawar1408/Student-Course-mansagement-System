@@ -1,0 +1,223 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Student Portal{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <div class="dashboard-eyebrow">STUDENT WORKSPACE</div>
+        <h1 class="page-title">My Portal</h1>
+        <p class="page-description">
+            View your academic profile and assigned course.
+        </p>
+    </div>
+
+    <button class="btn btn-primary" id="refresh-portal">
+        <i data-lucide="refresh-cw"></i>
+        Refresh
+    </button>
+</div>
+
+<!-- Welcome banner -->
+
+<div class="welcome-banner mb-4">
+
+    <div>
+        <span class="welcome-tag">STUDENT PORTAL</span>
+
+        <h2 id="welcome-name">Welcome back!</h2>
+
+        <p>
+            Access your personal information and academic
+            course details from your student workspace.
+        </p>
+
+        <div class="portal-account-status mt-3">
+            <i data-lucide="shield-check"></i>
+            <span id="welcome-status">Loading account...</span>
+        </div>
+    </div>
+
+    <div class="welcome-art">
+        <i data-lucide="graduation-cap"></i>
+    </div>
+
+</div>
+
+<!-- Profile and course cards -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-lg-6">
+
+        <div class="surface-card h-100">
+
+            <div class="portal-card-heading">
+                <div class="stat-icon">
+                    <i data-lucide="user-round"></i>
+                </div>
+
+                <div>
+                    <h3 class="card-heading mb-1">My Profile</h3>
+                    <p class="stat-description">
+                        Personal and registration details
+                    </p>
+                </div>
+            </div>
+
+            <div class="portal-profile-header">
+
+                <div class="portal-avatar" id="student-avatar">
+                    S
+                </div>
+
+                <div>
+                    <h3 id="student-name">Loading...</h3>
+
+                    <span class="course-code"
+                          id="student-roll">—</span>
+                </div>
+
+            </div>
+
+            <div class="portal-detail">
+                <span>
+                    <i data-lucide="mail"></i>
+                    Email Address
+                </span>
+                <strong id="student-email">—</strong>
+            </div>
+
+            <div class="portal-detail">
+                <span>
+                    <i data-lucide="phone"></i>
+                    Phone Number
+                </span>
+                <strong id="student-phone">—</strong>
+            </div>
+
+            <div class="portal-detail">
+                <span>
+                    <i data-lucide="fingerprint"></i>
+                    Student ID
+                </span>
+                <strong id="student-id">—</strong>
+            </div>
+
+            <div class="portal-detail">
+                <span>
+                    <i data-lucide="calendar"></i>
+                    Registration Date
+                </span>
+                <strong id="student-created">—</strong>
+            </div>
+
+            <div class="portal-detail">
+                <span>
+                    <i data-lucide="shield-check"></i>
+                    Account Status
+                </span>
+
+                <strong id="student-status">—</strong>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+
+        <div class="surface-card h-100">
+
+            <div class="portal-card-heading">
+
+                <div class="stat-icon green">
+                    <i data-lucide="book-open"></i>
+                </div>
+
+                <div>
+                    <h3 class="card-heading mb-1">My Course</h3>
+                    <p class="stat-description">
+                        Currently assigned academic course
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="portal-course-banner">
+
+                <div class="portal-course-icon">
+                    <i data-lucide="book-open"></i>
+                </div>
+
+                <span class="small">ASSIGNED COURSE</span>
+
+                <h2 id="assigned-course-name">Loading...</h2>
+
+                <span class="portal-course-code"
+                      id="assigned-course-code">—</span>
+
+            </div>
+
+            <div class="portal-detail">
+                <span>
+                    <i data-lucide="hash"></i>
+                    Course ID
+                </span>
+                <strong id="assigned-course-id">—</strong>
+            </div>
+
+            <div class="portal-detail">
+                <span>
+                    <i data-lucide="clock"></i>
+                    Course Duration
+                </span>
+                <strong id="assigned-course-duration">—</strong>
+            </div>
+
+            <div class="portal-detail">
+                <span>
+                    <i data-lucide="graduation-cap"></i>
+                    Enrollment Status
+                </span>
+                <strong id="enrollment-status">—</strong>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Privacy information -->
+
+<div class="surface-card">
+
+    <div class="d-flex align-items-center gap-3">
+
+        <div class="stat-icon green">
+            <i data-lucide="shield-check"></i>
+        </div>
+
+        <div>
+            <h3 class="card-heading mb-1">
+                Your information is secure
+            </h3>
+
+            <p class="stat-description">
+                Your profile is read-only. Contact your administrator
+                if you need to update personal information or
+                change your assigned course.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/student-portal.js' %}"></script>
+{% endblock %}

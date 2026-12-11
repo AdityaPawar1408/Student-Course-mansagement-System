@@ -1,0 +1,282 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Audit Logs{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <div class="dashboard-eyebrow">SECURITY & MONITORING</div>
+
+        <h1 class="page-title">Audit Logs</h1>
+
+        <p class="page-description">
+            Monitor recorded administrative operations
+            and resource changes.
+        </p>
+    </div>
+
+    <button class="btn btn-primary" id="refresh-logs">
+        <i data-lucide="refresh-cw"></i>
+        Refresh Logs
+    </button>
+
+</div>
+
+<!-- Information banner -->
+
+<div class="audit-info-banner mb-4">
+
+    <div class="stat-icon">
+        <i data-lucide="shield-check"></i>
+    </div>
+
+    <div>
+        <h3 class="card-heading mb-1">
+            Administrative Activity Tracking
+        </h3>
+
+        <p class="stat-description">
+            Review recorded student and course management
+            operations. Audit records are read-only in this portal.
+        </p>
+    </div>
+
+</div>
+
+<div class="surface-card">
+
+    <!-- Filters -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4 col-xl-3">
+
+            <label class="form-label">Action</label>
+
+            <select id="action-filter" class="form-select">
+                <option value="">All actions</option>
+                <option value="CREATE">Create</option>
+                <option value="UPDATE">Update</option>
+                <option value="DELETE">Delete</option>
+                <option value="ACTIVATE">Activate</option>
+                <option value="DEACTIVATE">Deactivate</option>
+                <option value="REASSIGN">Reassign</option>
+                <option value="BULK_REASSIGN">Bulk Reassign</option>
+            </select>
+
+        </div>
+
+        <div class="col-md-4 col-xl-3">
+
+            <label class="form-label">Resource</label>
+
+            <select id="resource-filter" class="form-select">
+                <option value="">All resources</option>
+                <option value="STUDENT">Student</option>
+                <option value="COURSE">Course</option>
+            </select>
+
+        </div>
+
+        <div class="col-md-4 col-xl-3">
+
+            <label class="form-label">Start Date</label>
+
+            <input type="date"
+                   id="start-date"
+                   class="form-control">
+
+        </div>
+
+        <div class="col-md-4 col-xl-3">
+
+            <label class="form-label">End Date</label>
+
+            <input type="date"
+                   id="end-date"
+                   class="form-control">
+
+        </div>
+
+        <div class="col-md-4 col-xl-3">
+
+            <label class="form-label">Resource ID</label>
+
+            <input type="number"
+                   id="resource-id"
+                   class="form-control"
+                   min="1"
+                   placeholder="Any resource ID">
+
+        </div>
+
+        <div class="col-md-4 col-xl-3">
+
+            <label class="form-label">Actor ID</label>
+
+            <input type="number"
+                   id="actor-id"
+                   class="form-control"
+                   min="1"
+                   placeholder="Any actor ID">
+
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+
+            <label class="form-label">Sort By</label>
+
+            <select id="ordering" class="form-select">
+                <option value="-created_at">Newest first</option>
+                <option value="created_at">Oldest first</option>
+                <option value="action">Action</option>
+                <option value="resource_type">Resource type</option>
+            </select>
+
+        </div>
+
+        <div class="col-md-6 col-xl-3 d-flex align-items-end gap-2">
+
+            <button class="btn btn-primary flex-grow-1"
+                    id="apply-filters">
+                Apply Filters
+            </button>
+
+            <button class="btn btn-light" id="reset-filters">
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="d-flex align-items-center
+                justify-content-between mb-3">
+
+        <h3 class="card-heading mb-0">Activity History</h3>
+
+        <span class="small text-secondary" id="record-count">
+            Loading...
+        </span>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table management-table">
+
+            <thead>
+                <tr>
+                    <th>Log ID</th>
+                    <th>Action</th>
+                    <th>Resource</th>
+                    <th>Resource ID</th>
+                    <th>Actor ID</th>
+                    <th>Date & Time</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+
+            <tbody id="audit-records">
+                <tr>
+                    <td colspan="7" class="empty-state">
+                        Loading audit logs...
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% include "components/pagination.html" %}
+
+</div>
+
+<!-- Audit details modal -->
+
+<div class="modal fade" id="audit-modal" tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered
+                modal-dialog-scrollable">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Audit Log Details
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body p-4">
+
+                <div id="audit-detail-error"
+                     class="alert alert-danger" hidden></div>
+
+                <div class="portal-detail">
+                    <span>Audit ID</span>
+                    <strong id="detail-id">—</strong>
+                </div>
+
+                <div class="portal-detail">
+                    <span>Action</span>
+                    <strong id="detail-action">—</strong>
+                </div>
+
+                <div class="portal-detail">
+                    <span>Resource Type</span>
+                    <strong id="detail-resource">—</strong>
+                </div>
+
+                <div class="portal-detail">
+                    <span>Resource ID</span>
+                    <strong id="detail-resource-id">—</strong>
+                </div>
+
+                <div class="portal-detail">
+                    <span>Actor ID</span>
+                    <strong id="detail-actor">—</strong>
+                </div>
+
+                <div class="portal-detail">
+                    <span>Timestamp</span>
+                    <strong id="detail-date">—</strong>
+                </div>
+
+                <h3 class="card-heading mt-4 mb-3">
+                    Operation Metadata
+                </h3>
+
+                <pre class="audit-metadata"
+                     id="detail-metadata">{}</pre>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/audit-logs.js' %}"></script>
+{% endblock %}

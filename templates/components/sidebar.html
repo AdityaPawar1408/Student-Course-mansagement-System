@@ -1,0 +1,76 @@
+
+<aside class="sidebar" id="sidebar">
+
+    <a href="/dashboard/" class="brand" id="brand-link">
+        <div class="brand-icon">
+            <i data-lucide="graduation-cap"></i>
+        </div>
+        <div>
+            <div class="brand-name">SCMS</div>
+            <div class="brand-subtitle">Management System</div>
+        </div>
+    </a>
+
+    <div class="sidebar-body">
+
+        <div data-admin-only hidden>
+            <div class="nav-label">WORKSPACE</div>
+
+            <a href="/dashboard/"
+               class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/students/"
+               class="nav-link {% if request.resolver_match.url_name == 'students' %}active{% endif %}">
+                <i data-lucide="users"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="/courses/"
+               class="nav-link {% if request.resolver_match.url_name == 'courses' %}active{% endif %}">
+                <i data-lucide="book-open"></i>
+                <span>Courses</span>
+            </a>
+
+            <div class="nav-label mt-4">SYSTEM</div>
+
+            <a href="/audit-logs/"
+               class="nav-link {% if request.resolver_match.url_name == 'audit_logs' %}active{% endif %}">
+                <i data-lucide="history"></i>
+                <span>Audit Logs</span>
+            </a>
+
+            <a href="/api/docs/" class="nav-link"
+               target="_blank" rel="noopener noreferrer">
+                <i data-lucide="code-xml"></i>
+                <span>API Documentation</span>
+                <i data-lucide="external-link" class="external-icon"></i>
+            </a>
+        </div>
+
+        <div data-student-only hidden>
+            <div class="nav-label">MY WORKSPACE</div>
+
+            <a href="/student-portal/" class="nav-link active">
+                <i data-lucide="user-round"></i>
+                <span>My Profile & Course</span>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="sidebar-bottom">
+        <div class="system-status">
+            <span class="status-dot"></span>
+            Management Portal
+        </div>
+
+        <button class="nav-link logout-link" onclick="Auth.logout()">
+            <i data-lucide="log-out"></i>
+            <span>Sign out</span>
+        </button>
+    </div>
+
+</aside>
