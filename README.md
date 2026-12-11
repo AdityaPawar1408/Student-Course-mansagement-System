@@ -116,6 +116,186 @@ dashboard analytics and database query optimization.
     python -m coverage run --branch --source=apps,common manage.py test
     python -m coverage report -m
 
+
+
+## Advanced Database Engineering
+
+SCMS includes a dedicated SQL module demonstrating
+database design, advanced querying, stored procedures,
+transaction management and controlled failure recovery.
+
+### Database Features
+
+- MySQL InnoDB relational database.
+- Primary and foreign key constraints.
+- Unique and check constraints.
+- Database indexing and query optimization.
+- Advanced JOIN and aggregation queries.
+- Common Table Expressions.
+- Recursive CTEs.
+- Window functions and ranking.
+- Five reusable SQL reporting views.
+- Nine business stored procedures.
+- Atomic single and bulk student reassignment.
+- Transaction rollback and exception propagation.
+- SAVEPOINT-based partial rollback.
+- Transaction isolation demonstrations.
+- Row-level locking.
+- Transactional audit logging.
+- Isolated SQL testing environment.
+
+### Database Module Summary
+
+| Component | Quantity |
+|-----------|---------:|
+| SQL source files | 30 |
+| Advanced SQL examples | 51 |
+| Reporting views | 5 |
+| Stored procedures | 9 |
+| Automated SQL tests | 30 |
+
+### SQL Installation
+
+The complete SQL installation and testing guide
+is available here:
+
+[SQL Installation Guide](sql/README.md)
+
+Django migrations remain the authoritative
+application schema management mechanism.
+
+SQL views and stored procedures are installed
+separately.
+
+### Transaction Testing
+
+Transaction mutation tests are executed against
+an isolated MySQL database.
+
+The isolated SQL installation files can be prepared
+using:
+
+    .\scripts\prepare-transaction-sql.ps1
+
+The utility generates database-specific SQL files
+without connecting to MySQL or executing SQL.
+
+The testing implementation verifies:
+
+- Successful transaction commits.
+- Explicit transaction rollback.
+- Partial rollback using savepoints.
+- READ COMMITTED isolation.
+- REPEATABLE READ isolation.
+- Row-level locking.
+- Single student reassignment.
+- Bulk student reassignment.
+- Forced audit insertion failures.
+- Automatic rollback and audit consistency.
+
+
+
+
+## Automated Testing
+
+SCMS includes automated application and SQL
+testing suites.
+
+| Test Suite | Passed |
+|------------|-------:|
+| Authentication and RBAC | 17 |
+| Course Management | 30 |
+| Student Management | 40 |
+| Advanced Business Operations | 40 |
+| Dashboard Analytics | 35 |
+| SQL Procedure Validation | 10 |
+| Single Transaction Testing | 6 |
+| Bulk Transaction Testing | 7 |
+| Forced Rollback Testing | 7 |
+| Total | 192 |
+
+### Run Django Tests
+
+    python manage.py test -v 2
+
+### SQL Tests
+
+Follow the isolated database setup and execution
+instructions in the SQL installation guide.
+
+[SQL Testing Guide](sql/README.md)
+
+### Testing Results
+
+- Django automated tests: 162 passed.
+- SQL automated tests: 30 passed.
+- Combined planned test cases: 192 passed.
+- Final planned test-case pass rate: 100%.
+
+Manual transaction demonstrations and additional
+integrity checks are counted separately.
+
+The pass rate does not represent code coverage
+or exhaustive correctness verification.
+
+
+## Project Documentation
+
+| Document | Description |
+|----------|-------------|
+| [Database Design](docs/database-design.md) | Schema, ER diagram and constraints |
+| [Advanced SQL](docs/advanced-sql.md) | SQL queries and optimization |
+| [Stored Procedures](docs/stored-procedures.md) | Procedure implementation |
+| [Database Transactions](docs/database-transactions.md) | Transactions, rollback and locking |
+| [Database Security](docs/database-security.md) | Database security practices |
+| [SQL Testing Report](docs/sql-testing-report.md) | Consolidated testing results |
+| [SQL Installation Guide](sql/README.md) | Database setup and SQL installation |
+| [Advanced Business Logic](docs/advanced-business-logic.md) | Business operations and audit logging |
+| [Dashboard Analytics](docs/dashboard-analytics.md) | Analytics endpoints and implementation |
+| [OpenAPI Schema](docs/schema.yaml) | API specification |
+
+Additional testing reports and screenshots are
+available in the docs directory.
+
+
+
+Student-Course-Management/
+│
+├── apps/
+├── common/
+├── config/
+├── tests/
+│
+├── scripts/
+│   └── prepare-transaction-sql.ps1
+│
+├── sql/
+│   ├── init_db.sql
+│   ├── README.md
+│   ├── schema/
+│   ├── queries/
+│   ├── views/
+│   ├── procedures/
+│   ├── transactions/
+│   └── tests/
+│
+├── docs/
+│   ├── database-design.md
+│   ├── advanced-sql.md
+│   ├── stored-procedures.md
+│   ├── database-transactions.md
+│   ├── database-security.md
+│   ├── sql-testing-report.md
+│   ├── transaction-regression-results.txt
+│   ├── test-results/
+│   └── screenshots/
+│
+├── .env.example
+├── .gitignore
+├── manage.py
+├── requirements.txt
+└── README.md
+
 ### Testing Evidence
 
 - [Complete Test Results](docs/all-test-results.txt)
