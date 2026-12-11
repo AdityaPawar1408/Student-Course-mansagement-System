@@ -323,28 +323,4 @@ Student-Course-Management/
 ![Automated Tests](docs/screenshots/project-162-tests.png)
 
 
-
-## Code Quality
-
-The project uses Ruff for Python linting and formatting,
-with centralized configuration in `pyproject.toml`.
-
-| Quality Check | Status |
-|---|---|
-| Ruff Linting | Passed |
-| Python Formatting | Passed |
-| Django Regression Tests | 162 Passed |
-| SQL Automated Tests | 30 Passed |
-| OpenAPI Validation | Passed |
-
-### Development Commands
-
-```bash
-python -m pip install -r requirements-dev.txt
-python -m ruff check .
-python -m ruff format --check .
-python manage.py test
-```
-
-For detailed information, see
-[Code Quality Documentation](docs/code-quality.md).
+Coverage results apply to the configured application source files. High coverage does not eliminate the need for security testing, concurrency testing and production deployment validation.
