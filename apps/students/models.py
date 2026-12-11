@@ -1,7 +1,4 @@
-from django.db import models
-
 # Create your models here.
-
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
@@ -36,10 +33,7 @@ class Student(models.Model):
 
     phone_validator = RegexValidator(
         regex=r"^\+?[0-9]{10,15}$",
-        message=(
-            "Enter a valid phone number containing "
-            "10 to 15 digits."
-        ),
+        message=("Enter a valid phone number containing 10 to 15 digits."),
     )
 
     phone = models.CharField(
@@ -49,13 +43,9 @@ class Student(models.Model):
         default="",
     )
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "students"
@@ -70,11 +60,7 @@ class Student(models.Model):
                 fields=["full_name"],
                 name="students_name_idx",
             ),
-
-            models.Index(
-                fields=["created_at"],
-                name="students_created_idx"
-              ),
+            models.Index(fields=["created_at"], name="students_created_idx"),
         ]
 
     def clean(self):
@@ -84,8 +70,7 @@ class Student(models.Model):
             raise ValidationError(
                 {
                     "user": (
-                        "Only users with the STUDENT role "
-                        "can have a student profile."
+                        "Only users with the STUDENT role can have a student profile."
                     )
                 }
             )

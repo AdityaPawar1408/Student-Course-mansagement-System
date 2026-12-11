@@ -1,4 +1,3 @@
-
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -22,13 +21,9 @@ class Course(models.Model):
         help_text="Course duration in months.",
     )
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "courses"
@@ -40,9 +35,7 @@ class Course(models.Model):
 
         constraints = [
             models.CheckConstraint(
-                condition=models.Q(
-                    course_duration__gte=1
-                ),
+                condition=models.Q(course_duration__gte=1),
                 name="courses_positive_duration",
             ),
         ]

@@ -5,7 +5,6 @@ from apps.audit.models import AuditLog
 
 @admin.register(AuditLog)
 class AuditLogAdmin(admin.ModelAdmin):
-
     list_display = [
         "audit_id",
         "actor_id_snapshot",
@@ -53,7 +52,4 @@ class AuditLogAdmin(admin.ModelAdmin):
         return False
 
     def has_view_permission(self, request, obj=None):
-        return (
-            request.user.is_active
-            and request.user.is_admin
-        )
+        return request.user.is_active and request.user.is_admin

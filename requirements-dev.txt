@@ -1,0 +1,14 @@
+-r requirements.txt
+
+# Code quality
+ruff
+
+# Testing and coverage
+pytest
+pytest-django
+pytest-cov
+coverage
+
+# Security analysis
+bandit
+pip-audit

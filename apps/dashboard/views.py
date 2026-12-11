@@ -1,40 +1,28 @@
-
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
-from drf_spectacular.utils import extend_schema
-
 from apps.dashboard.serializers import (
-    DashboardStatsSerializer,
     CourseEnrollmentSerializer,
-    RegistrationTrendsQuerySerializer,
-    RegistrationTrendsSerializer,
-    PopularCoursesQuerySerializer,
+    DashboardStatsSerializer,
     PopularCourseSerializer,
+    PopularCoursesQuerySerializer,
     RecentActivityQuerySerializer,
     RecentActivitySerializer,
+    RegistrationTrendsQuerySerializer,
+    RegistrationTrendsSerializer,
 )
-
-from drf_spectacular.utils import OpenApiExample
-
+from apps.dashboard.services import DashboardService
+from common.permissions import IsAdmin
 from common.schema import (
     ADMIN_READ_ERROR_RESPONSES,
     ANALYTICS_ERROR_RESPONSES,
 )
 
-from apps.dashboard.services import DashboardService
-
-from common.permissions import IsAdmin
-
 
 class DashboardViewSet(viewsets.GenericViewSet):
-
-    permission_classes = [
-        IsAuthenticated,
-        IsAdmin
-    ]
+    permission_classes = [IsAuthenticated, IsAdmin]
 
     serializer_class = DashboardStatsSerializer
 
@@ -43,9 +31,9 @@ class DashboardViewSet(viewsets.GenericViewSet):
     filter_backends = []
 
     from drf_spectacular.utils import (
-    extend_schema,
-    OpenApiExample,
-)
+        OpenApiExample,
+        extend_schema,
+    )
 
     @extend_schema(
         tags=["Dashboard"],
@@ -74,28 +62,21 @@ class DashboardViewSet(viewsets.GenericViewSet):
                     "empty_courses": 1,
                     "active_student_percentage": 66.67,
                     "average_students_per_course": 1.5,
-                    "generated_at": "2026-12-11T06:00:00Z"
+                    "generated_at": "2026-12-11T06:00:00Z",
                 },
                 response_only=True,
-                status_codes=["200"]
+                status_codes=["200"],
             )
-        ]
+        ],
     )
-    @action(
-        detail=False,
-        methods=["get"],
-        url_path="stats"
-    )
+    @action(detail=False, methods=["get"], url_path="stats")
     def stats(self, request):
 
         statistics = DashboardService.get_statistics()
 
         serializer = DashboardStatsSerializer(statistics)
 
-        return Response(
-            serializer.data,
-            status=status.HTTP_200_OK
-        )
+        return Response(serializer.data, status=status.HTTP_200_OK)
 
     @extend_schema(
         tags=["Dashboard"],
@@ -110,26 +91,16 @@ class DashboardViewSet(viewsets.GenericViewSet):
         responses={
             200: CourseEnrollmentSerializer(many=True),
             **ADMIN_READ_ERROR_RESPONSES,
-        }
+        },
     )
-    @action(
-        detail=False,
-        methods=["get"],
-        url_path="course-enrollment"
-    )
+    @action(detail=False, methods=["get"], url_path="course-enrollment")
     def course_enrollment(self, request):
 
         enrollment = DashboardService.get_course_enrollment()
 
-        serializer = CourseEnrollmentSerializer(
-            enrollment,
-            many=True
-        )
+        serializer = CourseEnrollmentSerializer(enrollment, many=True)
 
-        return Response(
-            serializer.data,
-            status=status.HTTP_200_OK
-        )
+        return Response(serializer.data, status=status.HTTP_200_OK)
 
     @extend_schema(
         tags=["Dashboard"],
@@ -142,9 +113,7 @@ class DashboardViewSet(viewsets.GenericViewSet):
             "are returned with zero counts. Permanently "
             "deleted student profiles are not included."
         ),
-        parameters=[
-            RegistrationTrendsQuerySerializer
-        ],
+        parameters=[RegistrationTrendsQuerySerializer],
         responses={
             200: RegistrationTrendsSerializer,
             **ANALYTICS_ERROR_RESPONSES,
@@ -161,54 +130,40 @@ class DashboardViewSet(viewsets.GenericViewSet):
                         {
                             "month": "2026-10",
                             "month_label": "Oct 2026",
-                            "total_students": 0
+                            "total_students": 0,
                         },
                         {
                             "month": "2026-11",
                             "month_label": "Nov 2026",
-                            "total_students": 2
+                            "total_students": 2,
                         },
                         {
                             "month": "2026-12",
                             "month_label": "Dec 2026",
-                            "total_students": 2
-                        }
-                    ]
+                            "total_students": 2,
+                        },
+                    ],
                 },
                 response_only=True,
-                status_codes=["200"]
+                status_codes=["200"],
             )
-        ]
+        ],
     )
-    @action(
-        detail=False,
-        methods=["get"],
-        url_path="registration-trends"
-    )
+    @action(detail=False, methods=["get"], url_path="registration-trends")
     def registration_trends(self, request):
 
-        query_serializer = RegistrationTrendsQuerySerializer(
-            data=request.query_params
-        )
+        query_serializer = RegistrationTrendsQuerySerializer(data=request.query_params)
 
-        query_serializer.is_valid(
-            raise_exception=True
-        )
+        query_serializer.is_valid(raise_exception=True)
 
         months = query_serializer.validated_data["months"]
 
-        result = DashboardService.get_registration_trends(
-            months=months
-        )
+        result = DashboardService.get_registration_trends(months=months)
 
-        serializer = RegistrationTrendsSerializer(
-            result
-        )
+        serializer = RegistrationTrendsSerializer(result)
 
-        return Response(
-            serializer.data,
-            status=status.HTTP_200_OK
-        )
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
     @extend_schema(
         tags=["Dashboard"],
         summary="Retrieve popular courses",
@@ -220,46 +175,27 @@ class DashboardViewSet(viewsets.GenericViewSet):
             "course name and course ID. "
             "Ranks start at one."
         ),
-        parameters=[
-            PopularCoursesQuerySerializer
-        ],
+        parameters=[PopularCoursesQuerySerializer],
         responses={
             200: PopularCourseSerializer(many=True),
             **ANALYTICS_ERROR_RESPONSES,
-        }
+        },
     )
-    @action(
-        detail=False,
-        methods=["get"],
-        url_path="popular-courses"
-    )
+    @action(detail=False, methods=["get"], url_path="popular-courses")
     def popular_courses(self, request):
 
-        query_serializer = PopularCoursesQuerySerializer(
-            data=request.query_params
-        )
+        query_serializer = PopularCoursesQuerySerializer(data=request.query_params)
 
-        query_serializer.is_valid(
-            raise_exception=True
-        )
+        query_serializer.is_valid(raise_exception=True)
 
         limit = query_serializer.validated_data["limit"]
 
-        courses = DashboardService.get_popular_courses(
-            limit=limit
-        )
+        courses = DashboardService.get_popular_courses(limit=limit)
 
-        serializer = PopularCourseSerializer(
-            courses,
-            many=True
-        )
+        serializer = PopularCourseSerializer(courses, many=True)
 
-        return Response(
-            serializer.data,
-            status=status.HTTP_200_OK
-        )
+        return Response(serializer.data, status=status.HTTP_200_OK)
 
-    
     @extend_schema(
         tags=["Dashboard"],
         summary="Retrieve recent administrative activity",
@@ -271,41 +207,23 @@ class DashboardViewSet(viewsets.GenericViewSet):
             "The endpoint does not include unrecorded "
             "direct database or shell operations."
         ),
-        parameters=[
-            RecentActivityQuerySerializer
-        ],
+        parameters=[RecentActivityQuerySerializer],
         responses={
             200: RecentActivitySerializer(many=True),
             **ANALYTICS_ERROR_RESPONSES,
-        }
+        },
     )
-    @action(
-        detail=False,
-        methods=["get"],
-        url_path="recent-activity"
-    )
+    @action(detail=False, methods=["get"], url_path="recent-activity")
     def recent_activity(self, request):
 
-        query_serializer = RecentActivityQuerySerializer(
-            data=request.query_params
-        )
+        query_serializer = RecentActivityQuerySerializer(data=request.query_params)
 
-        query_serializer.is_valid(
-            raise_exception=True
-        )
+        query_serializer.is_valid(raise_exception=True)
 
         limit = query_serializer.validated_data["limit"]
 
-        activities = DashboardService.get_recent_activity(
-            limit=limit
-        )
+        activities = DashboardService.get_recent_activity(limit=limit)
 
-        serializer = RecentActivitySerializer(
-            activities,
-            many=True
-        )
+        serializer = RecentActivitySerializer(activities, many=True)
 
-        return Response(
-            serializer.data,
-            status=status.HTTP_200_OK
-        )
+        return Response(serializer.data, status=status.HTTP_200_OK)

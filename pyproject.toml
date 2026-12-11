@@ -1,0 +1,37 @@
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+extend-exclude = [
+    ".venv",
+    "venv",
+    "migrations",
+    "htmlcov",
+    "logs",
+    "sql/transactions/setup",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",     # Python style errors
+    "F",     # Pyflakes
+    "W",     # Python style warnings
+    "I",     # Import sorting
+    "B",     # Common programming bugs
+    "UP",    # Modern Python syntax
+    "SIM",   # Code simplification
+]
+
+ignore = [
+    "E501",  # Long lines
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+skip-magic-trailing-comma = false

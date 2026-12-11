@@ -1,7 +1,5 @@
 from django.conf import settings
-
 from drf_spectacular.utils import extend_schema
-
 from rest_framework import status
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import (
@@ -10,7 +8,6 @@ from rest_framework.permissions import (
 )
 from rest_framework.response import Response
 from rest_framework.views import APIView
-
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import (
@@ -25,8 +22,8 @@ from common.throttles import (
 )
 
 from .serializers import (
-    LoginSerializer,
     LoginResponseSerializer,
+    LoginSerializer,
     LogoutSerializer,
     MessageSerializer,
     UserProfileSerializer,
@@ -53,9 +50,7 @@ class LoginView(TokenObtainPairView):
         },
     )
     def post(self, request, *args, **kwargs):
-        return super().post(
-            request, *args, **kwargs
-        )
+        return super().post(request, *args, **kwargs)
 
 
 class RefreshTokenView(TokenRefreshView):
@@ -70,9 +65,7 @@ class RefreshTokenView(TokenRefreshView):
         summary="Refresh JWT access token",
     )
     def post(self, request, *args, **kwargs):
-        return super().post(
-            request, *args, **kwargs
-        )
+        return super().post(request, *args, **kwargs)
 
 
 class LogoutView(APIView):
@@ -91,16 +84,12 @@ class LogoutView(APIView):
         },
     )
     def post(self, request):
-        serializer = LogoutSerializer(
-            data=request.data
-        )
+        serializer = LogoutSerializer(data=request.data)
 
         serializer.is_valid(raise_exception=True)
 
         try:
-            token = RefreshToken(
-                serializer.validated_data["refresh"]
-            )
+            token = RefreshToken(serializer.validated_data["refresh"])
 
             user_id_claim = settings.SIMPLE_JWT.get(
                 "USER_ID_CLAIM",
@@ -110,22 +99,21 @@ class LogoutView(APIView):
             token_user_id = token.get(user_id_claim)
 
             if str(token_user_id) != str(request.user.pk):
-                raise ValidationError({
-                    "refresh": (
-                        "This refresh token does not "
-                        "belong to the authenticated user."
-                    )
-                })
+                raise ValidationError(
+                    {
+                        "refresh": (
+                            "This refresh token does not "
+                            "belong to the authenticated user."
+                        )
+                    }
+                )
 
             token.blacklist()
 
-        except TokenError:
-            raise ValidationError({
-                "refresh": (
-                    "Invalid, expired or already "
-                    "blacklisted refresh token."
-                )
-            })
+        except TokenError as exc:
+            raise ValidationError(
+                {"refresh": "Invalid or expired refresh token."}
+            ) from exc
 
         return Response(
             {"message": "Logout successful."},
@@ -144,9 +132,7 @@ class CurrentUserView(APIView):
         responses={200: UserProfileSerializer},
     )
     def get(self, request):
-        serializer = UserProfileSerializer(
-            request.user
-        )
+        serializer = UserProfileSerializer(request.user)
 
         return Response(
             serializer.data,
@@ -172,9 +158,7 @@ class AdminAccessView(APIView):
         },
     )
     def get(self, request):
-        return Response({
-            "message": "Administrator access granted."
-        })
+        return Response({"message": "Administrator access granted."})
 
 
 class StudentAccessView(APIView):
@@ -195,6 +179,4 @@ class StudentAccessView(APIView):
         },
     )
     def get(self, request):
-        return Response({
-            "message": "Student access granted."
-        })
+        return Response({"message": "Student access granted."})

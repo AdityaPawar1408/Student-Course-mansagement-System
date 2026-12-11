@@ -1,4 +1,3 @@
-
 from django.contrib import admin
 from django.db.models import Count
 
@@ -35,9 +34,7 @@ class CourseAdmin(admin.ModelAdmin):
     def get_queryset(self, request):
         queryset = super().get_queryset(request)
 
-        return queryset.annotate(
-            student_count=Count("students")
-        )
+        return queryset.annotate(student_count=Count("students"))
 
     @admin.display(
         description="Enrolled Students",

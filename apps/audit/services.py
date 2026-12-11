@@ -2,7 +2,6 @@ from apps.audit.models import AuditLog
 
 
 class AuditService:
-
     ALLOWED_METADATA_FIELDS = {
         "changed_fields",
         "old_course_id",
@@ -18,14 +17,7 @@ class AuditService:
     }
 
     @staticmethod
-    def record(
-        *,
-        actor,
-        action,
-        resource_type,
-        resource_id=None,
-        metadata=None
-    ):
+    def record(*, actor, action, resource_type, resource_id=None, metadata=None):
 
         safe_metadata = {
             key: value
@@ -46,5 +38,5 @@ class AuditService:
             action=action,
             resource_type=resource_type,
             resource_id=resource_id,
-            metadata=safe_metadata
+            metadata=safe_metadata,
         )

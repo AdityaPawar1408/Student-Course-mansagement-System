@@ -1,4 +1,3 @@
-
 from rest_framework.permissions import BasePermission
 
 from apps.accounts.models import User
@@ -39,29 +38,22 @@ class IsAdminOrStudentOwner(BasePermission):
     Students can access only their own profile.
     """
 
-    message = (
-        "You do not have permission to access "
-        "this student record."
-    )
+    message = "You do not have permission to access this student record."
 
     def has_permission(self, request, view):
         return bool(
             request.user
             and request.user.is_authenticated
             and request.user.is_active
-            and request.user.role in (
+            and request.user.role
+            in (
                 User.Role.ADMIN,
                 User.Role.STUDENT,
             )
         )
 
-    def has_object_permission(
-        self, request, view, obj
-    ):
+    def has_object_permission(self, request, view, obj):
         if request.user.role == User.Role.ADMIN:
             return True
 
-        return (
-            request.user.role == User.Role.STUDENT
-            and obj.user_id == request.user.pk
-        )
+        return request.user.role == User.Role.STUDENT and obj.user_id == request.user.pk

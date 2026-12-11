@@ -4,9 +4,7 @@ from apps.audit.models import AuditLog
 
 
 class AuditLogSerializer(serializers.ModelSerializer):
-
     class Meta:
-
         model = AuditLog
 
         fields = [
