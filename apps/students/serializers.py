@@ -5,7 +5,6 @@ from django.core.exceptions import (
     ValidationError as DjangoValidationError,
 )
 from django.db import IntegrityError
-
 from rest_framework import serializers
 
 from apps.accounts.models import User
@@ -15,7 +14,6 @@ from apps.students.services import StudentService
 
 
 class StudentCourseSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Course
 
@@ -30,19 +28,11 @@ class StudentCourseSerializer(serializers.ModelSerializer):
 
 
 class StudentReadSerializer(serializers.ModelSerializer):
-    email = serializers.EmailField(
-        source="user.email",
-        read_only=True
-    )
+    email = serializers.EmailField(source="user.email", read_only=True)
 
-    is_active = serializers.BooleanField(
-        source="user.is_active",
-        read_only=True
-    )
+    is_active = serializers.BooleanField(source="user.is_active", read_only=True)
 
-    course = StudentCourseSerializer(
-        read_only=True
-    )
+    course = StudentCourseSerializer(read_only=True)
 
     class Meta:
         model = Student
@@ -63,21 +53,18 @@ class StudentReadSerializer(serializers.ModelSerializer):
 
 
 class StudentWriteSerializer(serializers.ModelSerializer):
-    email = serializers.EmailField(
-        max_length=254
-    )
+    email = serializers.EmailField(max_length=254)
 
     password = serializers.CharField(
         write_only=True,
         required=False,
         trim_whitespace=False,
         max_length=128,
-        style={"input_type": "password"}
+        style={"input_type": "password"},
     )
 
     course_id = serializers.PrimaryKeyRelatedField(
-        source="course",
-        queryset=Course.objects.all()
+        source="course", queryset=Course.objects.all()
     )
 
     class Meta:
@@ -100,19 +87,13 @@ class StudentWriteSerializer(serializers.ModelSerializer):
     def validate_email(self, value):
         value = value.strip().lower()
 
-        queryset = User.objects.filter(
-            email__iexact=value
-        )
+        queryset = User.objects.filter(email__iexact=value)
 
         if self.instance is not None:
-            queryset = queryset.exclude(
-                pk=self.instance.user_id
-            )
+            queryset = queryset.exclude(pk=self.instance.user_id)
 
         if queryset.exists():
-            raise serializers.ValidationError(
-                "A user with this email already exists."
-            )
+            raise serializers.ValidationError("A user with this email already exists.")
 
         return value
 
@@ -120,23 +101,15 @@ class StudentWriteSerializer(serializers.ModelSerializer):
         value = value.strip().upper()
 
         if not value:
-            raise serializers.ValidationError(
-                "Roll number cannot be empty."
-            )
+            raise serializers.ValidationError("Roll number cannot be empty.")
 
-        queryset = Student.objects.filter(
-            roll_number__iexact=value
-        )
+        queryset = Student.objects.filter(roll_number__iexact=value)
 
         if self.instance is not None:
-            queryset = queryset.exclude(
-                pk=self.instance.pk
-            )
+            queryset = queryset.exclude(pk=self.instance.pk)
 
         if queryset.exists():
-            raise serializers.ValidationError(
-                "This roll number is already registered."
-            )
+            raise serializers.ValidationError("This roll number is already registered.")
 
         return value
 
@@ -144,9 +117,7 @@ class StudentWriteSerializer(serializers.ModelSerializer):
         value = value.strip()
 
         if not value:
-            raise serializers.ValidationError(
-                "Full name cannot be empty."
-            )
+            raise serializers.ValidationError("Full name cannot be empty.")
 
         return value
 
@@ -154,126 +125,96 @@ class StudentWriteSerializer(serializers.ModelSerializer):
         password = attrs.get("password")
 
         if self.instance is None and not password:
-            raise serializers.ValidationError({
-                "password": (
-                    "Password is required "
-                    "when registering a student."
-                )
-            })
+            raise serializers.ValidationError(
+                {"password": ("Password is required when registering a student.")}
+            )
 
         if password is not None:
             if self.instance is not None:
-                email = attrs.get(
-                    "email",
-                    self.instance.user.email
-                )
+                email = attrs.get("email", self.instance.user.email)
             else:
                 email = attrs.get("email")
 
-            candidate_user = User(
-                email=email,
-                role=User.Role.STUDENT
-            )
+            candidate_user = User(email=email, role=User.Role.STUDENT)
 
             try:
-                validate_password(
-                    password,
-                    user=candidate_user
-                )
+                validate_password(password, user=candidate_user)
 
             except DjangoValidationError as exc:
-                raise serializers.ValidationError({
-                    "password": exc.messages
-                }) from exc
+                raise serializers.ValidationError({"password": exc.messages}) from exc
 
         return attrs
 
     def create(self, validated_data):
         try:
-            return StudentService.create_student(
-                validated_data
-            )
+            return StudentService.create_student(validated_data)
 
         except DjangoValidationError as exc:
             raise serializers.ValidationError(
-                exc.message_dict
-                if hasattr(exc, "message_dict")
-                else exc.messages
+                exc.message_dict if hasattr(exc, "message_dict") else exc.messages
             ) from exc
 
         except IntegrityError as exc:
-            raise serializers.ValidationError({
-                "detail": (
-                    "Unable to register student. "
-                    "Check the email, roll number "
-                    "and selected course."
-                )
-            }) from exc
+            raise serializers.ValidationError(
+                {
+                    "detail": (
+                        "Unable to register student. "
+                        "Check the email, roll number "
+                        "and selected course."
+                    )
+                }
+            ) from exc
 
     def update(self, instance, validated_data):
         try:
-            return StudentService.update_student(
-                instance,
-                validated_data
-            )
+            return StudentService.update_student(instance, validated_data)
 
         except DjangoValidationError as exc:
             raise serializers.ValidationError(
-                exc.message_dict
-                if hasattr(exc, "message_dict")
-                else exc.messages
+                exc.message_dict if hasattr(exc, "message_dict") else exc.messages
             ) from exc
 
         except IntegrityError as exc:
-            raise serializers.ValidationError({
-                "detail": (
-                    "Unable to update student. "
-                    "Check the email, roll number "
-                    "and selected course."
-                )
-            }) from exc
+            raise serializers.ValidationError(
+                {
+                    "detail": (
+                        "Unable to update student. "
+                        "Check the email, roll number "
+                        "and selected course."
+                    )
+                }
+            ) from exc
+
 
 class StudentDeletionSerializer(serializers.Serializer):
-
     mode = serializers.ChoiceField(
         choices=[
             "permanent",
             "deactivate",
             "restrict",
         ],
-        default="permanent"
+        default="permanent",
     )
 
 
 class BulkCourseReassignmentSerializer(serializers.Serializer):
-
     student_ids = serializers.ListField(
-        child=serializers.IntegerField(
-            min_value=1
-        ),
-        allow_empty=False,
-        max_length=100
+        child=serializers.IntegerField(min_value=1), allow_empty=False, max_length=100
     )
 
     course_id = serializers.PrimaryKeyRelatedField(
-        source="course",
-        queryset=Course.objects.all()
+        source="course", queryset=Course.objects.all()
     )
 
     def validate_student_ids(self, value):
 
         if len(value) != len(set(value)):
-            raise serializers.ValidationError(
-                "Duplicate student IDs are not allowed."
-            )
+            raise serializers.ValidationError("Duplicate student IDs are not allowed.")
 
         return value
 
 
-class BulkCourseReassignmentResponseSerializer(
-    serializers.Serializer
-):
-
+class BulkCourseReassignmentResponseSerializer(serializers.Serializer):
     message = serializers.CharField()
 
     course_id = serializers.IntegerField()
@@ -286,6 +227,4 @@ class BulkCourseReassignmentResponseSerializer(
 
     unchanged_count = serializers.IntegerField()
 
-    student_ids = serializers.ListField(
-        child=serializers.IntegerField()
-    )
+    student_ids = serializers.ListField(child=serializers.IntegerField())

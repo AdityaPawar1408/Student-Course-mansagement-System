@@ -1,0 +1,119 @@
+Run started:2026-12-11 12:25:33.731689+00:00
+
+Test results:
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'Password is required when registering a student.'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: apps\students\serializers.py:129:17
+128	            raise serializers.ValidationError(
+129	                {"password": ("Password is required when registering a student.")}
+130	            )
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: '30/minute'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: config\settings.py:181:8
+180	        "login": "10/minute",
+181	        "token_refresh": "30/minute",
+182	    },
+183	    "EXCEPTION_HANDLER": ("common.exceptions.custom_exception_handler"),
+184	}
+185	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'token_type'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: config\settings.py:201:4
+200	    "AUTH_TOKEN_CLASSES": ("rest_framework_simplejwt.tokens.AccessToken",),
+201	    "TOKEN_TYPE_CLAIM": "token_type",
+202	    "CHECK_REVOKE_TOKEN": True,
+203	    "REVOKE_TOKEN_CLAIM": "hash_password",
+204	}
+205	
+206	
+207	# OpenAPI and Swagger Configuration
+208	
+209	SPECTACULAR_SETTINGS = {
+210	    "TITLE": "Student and Course Management API",
+211	    "DESCRIPTION": """
+212	## Student and Course Management System (SCMS)
+213	
+214	A RESTful backend application built using Django,
+215	Django REST Framework and MySQL.
+216	
+217	### Core Features
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'True'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: config\settings.py:202:4
+201	    "TOKEN_TYPE_CLAIM": "token_type",
+202	    "CHECK_REVOKE_TOKEN": True,
+203	    "REVOKE_TOKEN_CLAIM": "hash_password",
+204	}
+205	
+206	
+207	# OpenAPI and Swagger Configuration
+208	
+209	SPECTACULAR_SETTINGS = {
+210	    "TITLE": "Student and Course Management API",
+211	    "DESCRIPTION": """
+212	## Student and Course Management System (SCMS)
+213	
+214	A RESTful backend application built using Django,
+215	Django REST Framework and MySQL.
+216	
+217	### Core Features
+218	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'hash_password'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: config\settings.py:203:4
+202	    "CHECK_REVOKE_TOKEN": True,
+203	    "REVOKE_TOKEN_CLAIM": "hash_password",
+204	}
+205	
+206	
+207	# OpenAPI and Swagger Configuration
+208	
+209	SPECTACULAR_SETTINGS = {
+210	    "TITLE": "Student and Course Management API",
+211	    "DESCRIPTION": """
+212	## Student and Course Management System (SCMS)
+213	
+214	A RESTful backend application built using Django,
+215	Django REST Framework and MySQL.
+216	
+217	### Core Features
+218	
+219	- JWT authentication and token management
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 2752
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 5
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 5
+		High: 0
+Files skipped (0):

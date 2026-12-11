@@ -321,3 +321,6 @@ Student-Course-Management/
 ### Automated Testing
 
 ![Automated Tests](docs/screenshots/project-162-tests.png)
+
+
+Coverage results apply to the configured application source files. High coverage does not eliminate the need for security testing, concurrency testing and production deployment validation.

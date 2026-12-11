@@ -1,0 +1,68 @@
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+extend-exclude = [
+    ".venv",
+    "venv",
+    "migrations",
+    "htmlcov",
+    "logs",
+    "sql/transactions/setup",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",     # Python style errors
+    "F",     # Pyflakes
+    "W",     # Python style warnings
+    "I",     # Import sorting
+    "B",     # Common programming bugs
+    "UP",    # Modern Python syntax
+    "SIM",   # Code simplification
+]
+
+ignore = [
+    "E501",  # Long lines
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+skip-magic-trailing-comma = false
+
+[tool.coverage.run]
+branch = true
+
+source = [
+    "apps",
+    "common",
+]
+
+omit = [
+    "*/migrations/*",
+    "*/tests.py",
+    "*/tests/*",
+    "*/__pycache__/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+precision = 2
+
+exclude_also = [
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"

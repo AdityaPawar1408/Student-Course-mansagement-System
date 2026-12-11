@@ -1,0 +1,1603 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> apps\accounts\tests.py:2:1
+  |
+2 | / from django.contrib.auth import get_user_model
+3 | | from django.core.cache import cache
+4 | | from django.urls import reverse
+5 | |
+6 | | from rest_framework import status
+7 | | from rest_framework.test import APITestCase
+8 | |
+9 | | from rest_framework_simplejwt.tokens import RefreshToken
+  | |________________________________________________________^
+help: Organize imports
+  |
+4 | from django.urls import reverse
+  -
+5 | from rest_framework import status
+6 | from rest_framework.test import APITestCase
+  -
+7 | from rest_framework_simplejwt.tokens import RefreshToken
+  -
+8 |
+  |
+
+E402 Module level import not at top of file
+   --> apps\accounts\tests.py:249:1
+    |
+249 | from rest_framework.test import APIRequestFactory
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+250 |
+251 | from common.permissions import (
+    |
+help: Move module level imports to top of file
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> apps\accounts\tests.py:249:1
+    |
+249 | / from rest_framework.test import APIRequestFactory
+250 | |
+251 | | from common.permissions import (
+252 | |     IsAdmin,
+253 | |     IsStudent,
+254 | |     IsAdminOrStudentOwner,
+255 | | )
+256 | |
+257 | | from types import SimpleNamespace
+    | |_________________________________^
+help: Organize imports
+    |
+248 |
+249 + from types import SimpleNamespace
+250 +
+251 | from rest_framework.test import APIRequestFactory
+252 |
+253 | from common.permissions import (
+254 |     IsAdmin,
+255 +     IsAdminOrStudentOwner,
+256 |     IsStudent,
+    -     IsAdminOrStudentOwner,
+257 | )
+    -
+    - from types import SimpleNamespace
+258 |
+    |
+
+E402 Module level import not at top of file
+   --> apps\accounts\tests.py:251:1
+    |
+249 |   from rest_framework.test import APIRequestFactory
+250 |
+251 | / from common.permissions import (
+252 | |     IsAdmin,
+253 | |     IsStudent,
+254 | |     IsAdminOrStudentOwner,
+255 | | )
+    | |_^
+256 |
+257 |   from types import SimpleNamespace
+    |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+   --> apps\accounts\tests.py:257:1
+    |
+255 | )
+256 |
+257 | from types import SimpleNamespace
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Move module level imports to top of file
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> apps\accounts\urls.py:2:1
+   |
+ 2 | / from django.conf import settings
+ 3 | | from django.urls import path
+ 4 | |
+ 5 | | from .views import (
+ 6 | |     LoginView,
+ 7 | |     RefreshTokenView,
+ 8 | |     LogoutView,
+ 9 | |     CurrentUserView,
+10 | |     AdminAccessView,
+11 | |     StudentAccessView,
+12 | | )
+   | |_^
+help: Organize imports
+   |
+5  | from .views import (
+6  +     AdminAccessView,
+7  +     CurrentUserView,
+8  |     LoginView,
+   -     RefreshTokenView,
+9  |     LogoutView,
+   -     CurrentUserView,
+   -     AdminAccessView,
+10 +     RefreshTokenView,
+11 |     StudentAccessView,
+12 | )
+   -
+13 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> apps\accounts\views.py:1:1
+   |
+ 1 | / from django.conf import settings
+ 2 | |
+ 3 | | from drf_spectacular.utils import extend_schema
+ 4 | |
+ 5 | | from rest_framework import status
+ 6 | | from rest_framework.exceptions import ValidationError
+ 7 | | from rest_framework.permissions import (
+ 8 | |     AllowAny,
+ 9 | |     IsAuthenticated,
+10 | | )
+11 | | from rest_framework.response import Response
+12 | | from rest_framework.views import APIView
+13 | |
+14 | | from rest_framework_simplejwt.exceptions import TokenError
+15 | | from rest_framework_simplejwt.tokens import RefreshToken
+16 | | from rest_framework_simplejwt.views import (
+17 | |     TokenObtainPairView,
+18 | |     TokenRefreshView,
+19 | | )
+20 | |
+21 | | from common.permissions import IsAdmin, IsStudent
+22 | | from common.throttles import (
+23 | |     LoginRateThrottle,
+24 | |     TokenRefreshRateThrottle,
+25 | | )
+26 | |
+27 | | from .serializers import (
+28 | |     LoginSerializer,
+29 | |     LoginResponseSerializer,
+30 | |     LogoutSerializer,
+31 | |     MessageSerializer,
+32 | |     UserProfileSerializer,
+33 | | )
+   | |_^
+help: Organize imports
+   |
+1  | from django.conf import settings
+   -
+2  | from drf_spectacular.utils import extend_schema
+   -
+3  | from rest_framework import status
+--------------------------------------------------------------------------------
+10 | from rest_framework.views import APIView
+   -
+11 | from rest_framework_simplejwt.exceptions import TokenError
+--------------------------------------------------------------------------------
+24 | from .serializers import (
+25 +     LoginResponseSerializer,
+26 |     LoginSerializer,
+   -     LoginResponseSerializer,
+27 |     LogoutSerializer,
+   |
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+   --> apps\accounts\views.py:123:13
+    |
+122 |           except TokenError:
+123 | /             raise ValidationError({
+124 | |                 "refresh": (
+125 | |                     "Invalid, expired or already "
+126 | |                     "blacklisted refresh token."
+127 | |                 )
+128 | |             })
+    | |______________^
+129 |
+130 |           return Response(
+    |
+
+W292 [*] No newline at end of file
+  --> apps\audit\admin.py:59:10
+   |
+57 |             request.user.is_active
+58 |             and request.user.is_admin
+59 |         )
+   |          ^
+help: Add trailing newline
+   |
+58 |             and request.user.is_admin
+   -         )
+59 +         )
+   |
+
+W292 [*] No newline at end of file
+ --> apps\audit\apps.py:6:24
+  |
+4 | class AuditConfig(AppConfig):
+5 |     default_auto_field = "django.db.models.BigAutoField"
+6 |     name = "apps.audit"
+  |                        ^
+help: Add trailing newline
+  |
+5 |     default_auto_field = "django.db.models.BigAutoField"
+  -     name = "apps.audit"
+6 +     name = "apps.audit"
+  |
+
+W292 [*] No newline at end of file
+  --> apps\audit\filters.py:27:10
+   |
+25 |             "resource_id",
+26 |             "actor_id_snapshot",
+27 |         ]
+   |          ^
+help: Add trailing newline
+   |
+26 |             "actor_id_snapshot",
+   -         ]
+27 +         ]
+   |
+
+W292 [*] No newline at end of file
+  --> apps\audit\models.py:96:10
+   |
+94 |             f"{self.resource_type} - "
+95 |             f"{self.resource_id}"
+96 |         )
+   |          ^
+help: Add trailing newline
+   |
+95 |             f"{self.resource_id}"
+   -         )
+96 +         )
+   |
+
+W292 [*] No newline at end of file
+  --> apps\audit\serializers.py:22:34
+   |
+20 |         ]
+21 |
+22 |         read_only_fields = fields
+   |                                  ^
+help: Add trailing newline
+   |
+21 |
+   -         read_only_fields = fields
+22 +         read_only_fields = fields
+   |
+
+W292 [*] No newline at end of file
+  --> apps\audit\services.py:50:10
+   |
+48 |             resource_id=resource_id,
+49 |             metadata=safe_metadata
+50 |         )
+   |          ^
+help: Add trailing newline
+   |
+49 |             metadata=safe_metadata
+   -         )
+50 +         )
+   |
+
+F401 [*] `django.test.TestCase` imported but unused
+ --> apps\audit\tests.py:1:25
+  |
+1 | from django.test import TestCase
+  |                         ^^^^^^^^
+2 |
+3 | # Create your tests here.
+  |
+help: Remove unused import: `django.test.TestCase`
+  |
+  - from django.test import TestCase
+1 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> apps\audit\urls.py:1:1
+  |
+1 | / from rest_framework.routers import DefaultRouter
+2 | |
+3 | | from apps.audit.views import AuditLogViewSet
+  | |____________________________________________^
+help: Organize imports
+  |
+4 |
+  -
+5 | app_name = "audit"
+  |
+
+W292 [*] No newline at end of file
+  --> apps\audit\urls.py:16:26
+   |
+14 | )
+15 |
+16 | urlpatterns = router.urls
+   |                          ^
+help: Add trailing newline
+   |
+15 |
+   - urlpatterns = router.urls
+16 + urlpatterns = router.urls
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> apps\audit\views.py:1:1
+   |
+ 1 | / from django_filters.rest_framework import DjangoFilterBackend
+ 2 | |
+ 3 | | from rest_framework import filters, viewsets
+ 4 | | from rest_framework.permissions import IsAuthenticated
+ 5 | |
+ 6 | | from drf_spectacular.utils import (
+ 7 | |     extend_schema,
+ 8 | |     extend_schema_view,
+ 9 | | )
+10 | |
+11 | | from apps.audit.models import AuditLog
+12 | | from apps.audit.serializers import AuditLogSerializer
+13 | | from apps.audit.filters import AuditLogFilter
+14 | |
+15 | | from common.permissions import IsAdmin
+   | |______________________________________^
+help: Organize imports
+   |
+1  | from django_filters.rest_framework import DjangoFilterBackend
+   -
+   - from rest_framework import filters, viewsets
+   - from rest_framework.permissions import IsAuthenticated
+   -
+2  | from drf_spectacular.utils import (
+3  |     extend_schema,
+4  |     extend_schema_view,
+5  | )
+6  + from rest_framework import filters, viewsets
+7  + from rest_framework.permissions import IsAuthenticated
+8  |
+9  + from apps.audit.filters import AuditLogFilter
+10 | from apps.audit.models import AuditLog
+11 | from apps.audit.serializers import AuditLogSerializer
+   - from apps.audit.filters import AuditLogFilter
+   -
+12 | from common.permissions import IsAdmin
+   |
+
+W292 [*] No newline at end of file
+  --> apps\audit\views.py:56:6
+   |
+54 |         "-created_at",
+55 |         "-audit_id"
+56 |     ]
+   |      ^
+help: Add trailing newline
+   |
+55 |         "-audit_id"
+   -     ]
+56 +     ]
+   |
+
+W292 [*] No newline at end of file
+  --> apps\courses\filters.py:27:10
+   |
+25 |             "course_code",
+26 |             "course_duration",
+27 |         ]
+   |          ^
+help: Add trailing newline
+   |
+26 |             "course_duration",
+   -         ]
+27 +         ]
+   |
+
+W292 [*] No newline at end of file
+   --> apps\courses\serializers.py:103:34
+    |
+101 |         ]
+102 |
+103 |         read_only_fields = fields
+    |                                  ^
+help: Add trailing newline
+    |
+102 |
+    -         read_only_fields = fields
+103 +         read_only_fields = fields
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> apps\courses\tests.py:1:1
+  |
+1 | / from django.urls import reverse
+2 | |
+3 | | from rest_framework import status
+4 | | from rest_framework.test import APITestCase
+5 | | from rest_framework_simplejwt.tokens import RefreshToken
+6 | |
+7 | | from apps.accounts.models import User
+8 | | from apps.courses.models import Course
+9 | | from apps.students.models import Student
+  | |________________________________________^
+help: Organize imports
+  |
+1 | from django.urls import reverse
+  -
+2 | from rest_framework import status
+  |
+
+W292 [*] No newline at end of file
+   --> apps\courses\tests.py:665:10
+    |
+663 |             response.status_code,
+664 |             status.HTTP_404_NOT_FOUND
+665 |         )
+    |          ^
+help: Add trailing newline
+    |
+664 |             status.HTTP_404_NOT_FOUND
+    -         )
+665 +         )
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> apps\courses\urls.py:1:1
+  |
+1 | / from rest_framework.routers import DefaultRouter
+2 | |
+3 | | from apps.courses.views import CourseViewSet
+  | |____________________________________________^
+help: Organize imports
+  |
+4 |
+  -
+5 | app_name = "courses"
+  |
+
+W292 [*] No newline at end of file
+  --> apps\courses\urls.py:16:26
+   |
+14 | )
+15 |
+16 | urlpatterns = router.urls
+   |                          ^
+help: Add trailing newline
+   |
+15 |
+   - urlpatterns = router.urls
+16 + urlpatterns = router.urls
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> apps\courses\views.py:1:1
+   |
+ 1 | / from django.db import IntegrityError, transaction
+ 2 | | from django.db.models import Count
+ 3 | | from django.db.models.deletion import ProtectedError
+ 4 | |
+ 5 | | from rest_framework.exceptions import NotFound
+ 6 | | from common.exceptions import ConflictError
+ 7 | |
+ 8 | | from apps.audit.models import AuditLog
+ 9 | | from apps.audit.services import AuditService
+10 | |
+11 | | from django_filters.rest_framework import DjangoFilterBackend
+12 | |
+13 | | from rest_framework import filters, status, viewsets
+14 | | from rest_framework.decorators import action
+15 | | from rest_framework.exceptions import ValidationError
+16 | | from rest_framework.permissions import IsAuthenticated
+17 | | from rest_framework.response import Response
+18 | |
+19 | | from drf_spectacular.utils import (
+20 | |     extend_schema,
+21 | |     extend_schema_view,
+22 | | )
+23 | |
+24 | | from apps.courses.models import Course
+25 | | from apps.courses.filters import CourseFilter
+26 | | from apps.courses.serializers import (
+27 | |     CourseSerializer,
+28 | |     CourseStudentSerializer,
+29 | |     AssignedCourseSerializer,
+30 | | )
+31 | | from apps.students.models import Student
+32 | | from common.permissions import IsAdmin, IsStudent
+   | |_________________________________________________^
+help: Organize imports
+   |
+3  | from django.db.models.deletion import ProtectedError
+   -
+   - from rest_framework.exceptions import NotFound
+   - from common.exceptions import ConflictError
+   -
+   - from apps.audit.models import AuditLog
+   - from apps.audit.services import AuditService
+   -
+4  | from django_filters.rest_framework import DjangoFilterBackend
+   -
+5  + from drf_spectacular.utils import (
+6  +     extend_schema,
+7  +     extend_schema_view,
+8  + )
+9  | from rest_framework import filters, status, viewsets
+10 | from rest_framework.decorators import action
+   - from rest_framework.exceptions import ValidationError
+11 + from rest_framework.exceptions import NotFound, ValidationError
+12 | from rest_framework.permissions import IsAuthenticated
+13 | from rest_framework.response import Response
+14 |
+   - from drf_spectacular.utils import (
+   -     extend_schema,
+   -     extend_schema_view,
+   - )
+   -
+   - from apps.courses.models import Course
+15 + from apps.audit.models import AuditLog
+16 + from apps.audit.services import AuditService
+17 | from apps.courses.filters import CourseFilter
+18 + from apps.courses.models import Course
+19 | from apps.courses.serializers import (
+20 +     AssignedCourseSerializer,
+21 |     CourseSerializer,
+22 |     CourseStudentSerializer,
+   -     AssignedCourseSerializer,
+23 | )
+24 | from apps.students.models import Student
+25 + from common.exceptions import ConflictError
+26 | from common.permissions import IsAdmin, IsStudent
+   |
+
+W292 [*] No newline at end of file
+   --> apps\courses\views.py:275:10
+    |
+273 |             serializer.data,
+274 |             status=status.HTTP_200_OK
+275 |         )
+    |          ^
+help: Add trailing newline
+    |
+274 |             status=status.HTTP_200_OK
+    -         )
+275 +         )
+    |
+
+F401 [*] `django.contrib.admin` imported but unused
+ --> apps\dashboard\admin.py:1:28
+  |
+1 | from django.contrib import admin
+  |                            ^^^^^
+2 |
+3 | # Register your models here.
+  |
+help: Remove unused import: `django.contrib.admin`
+  |
+  - from django.contrib import admin
+1 |
+  |
+
+F401 [*] `django.db.models` imported but unused
+ --> apps\dashboard\models.py:1:23
+  |
+1 | from django.db import models
+  |                       ^^^^^^
+2 |
+3 | # Create your models here.
+  |
+help: Remove unused import: `django.db.models`
+  |
+  - from django.db import models
+1 |
+  |
+
+F811 Redefinition of unused `RegistrationTrendsSerializer` from line 103
+   --> apps\dashboard\serializers.py:181:7
+    |
+181 | class RegistrationTrendsSerializer(serializers.Serializer):
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `RegistrationTrendsSerializer` redefined here
+182 |
+183 |     months = serializers.IntegerField(
+    |
+   ::: apps\dashboard\serializers.py:103:7
+    |
+103 | class RegistrationTrendsSerializer(serializers.Serializer):
+    |       ---------------------------- previous definition of `RegistrationTrendsSerializer` here
+104 |
+105 |     months = serializers.IntegerField(
+    |
+help: Remove definition: `RegistrationTrendsSerializer`
+
+F811 Redefinition of unused `PopularCourseSerializer` from line 127
+   --> apps\dashboard\serializers.py:205:7
+    |
+205 | class PopularCourseSerializer(CourseEnrollmentSerializer):
+    |       ^^^^^^^^^^^^^^^^^^^^^^^ `PopularCourseSerializer` redefined here
+206 |
+207 |     rank = serializers.IntegerField(
+    |
+   ::: apps\dashboard\serializers.py:127:7
+    |
+127 | class PopularCourseSerializer(CourseEnrollmentSerializer):
+    |       ----------------------- previous definition of `PopularCourseSerializer` here
+128 |
+129 |     rank = serializers.IntegerField(
+    |
+help: Remove definition: `PopularCourseSerializer`
+
+F811 Redefinition of unused `RecentActivitySerializer` from line 134
+   --> apps\dashboard\serializers.py:212:7
+    |
+212 | class RecentActivitySerializer(serializers.Serializer):
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^ `RecentActivitySerializer` redefined here
+213 |
+214 |     audit_id = serializers.IntegerField(
+    |
+   ::: apps\dashboard\serializers.py:134:7
+    |
+134 | class RecentActivitySerializer(serializers.Serializer):
+    |       ------------------------ previous definition of `RecentActivitySerializer` here
+135 |
+136 |     audit_id = serializers.IntegerField(
+    |
+help: Remove definition: `RecentActivitySerializer`
+
+W292 [*] No newline at end of file
+   --> apps\dashboard\serializers.py:242:6
+    |
+240 |     created_at = serializers.DateTimeField(
+241 |         read_only=True
+242 |     )
+    |      ^
+help: Add trailing newline
+    |
+241 |         read_only=True
+    -     )
+242 +     )
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> apps\dashboard\services.py:1:1
+  |
+1 | / from django.db.models import Count, Q
+2 | | from django.db.models.functions import TruncMonth
+3 | | from django.utils import timezone
+4 | |
+5 | | from apps.audit.models import AuditLog
+6 | | from apps.courses.models import Course
+7 | | from apps.students.models import Student
+  | |________________________________________^
+8 |
+9 |   class DashboardService:
+  |
+help: Organize imports
+   |
+8  |
+9  +
+10 | class DashboardService:
+   |
+
+W292 [*] No newline at end of file
+   --> apps\dashboard\services.py:259:18
+    |
+257 |             "metadata",
+258 |             "created_at"
+259 |         )[:limit]
+    |                  ^
+help: Add trailing newline
+    |
+258 |             "created_at"
+    -         )[:limit]
+259 +         )[:limit]
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> apps\dashboard\tests.py:2:1
+   |
+ 2 | / from datetime import datetime, timedelta, timezone as dt_timezone
+ 3 | | from unittest.mock import patch
+ 4 | |
+ 5 | | from django.core.cache import cache
+ 6 | | from django.urls import reverse
+ 7 | | from django.test import override_settings
+ 8 | | from django.utils import timezone
+ 9 | |
+10 | | from rest_framework import status
+11 | | from rest_framework.test import APITestCase
+12 | |
+13 | | from rest_framework_simplejwt.tokens import RefreshToken
+14 | |
+15 | | from apps.accounts.models import User
+16 | | from apps.audit.models import AuditLog
+17 | | from apps.audit.services import AuditService
+18 | | from apps.courses.models import Course
+19 | | from apps.students.models import Student
+20 | |
+21 | | from apps.dashboard.services import DashboardService
+   | |____________________________________________________^
+help: Organize imports
+   |
+1  |
+   - from datetime import datetime, timedelta, timezone as dt_timezone
+2  + from datetime import datetime, timedelta
+3  + from datetime import timezone as dt_timezone
+4  | from unittest.mock import patch
+5  |
+6  | from django.core.cache import cache
+7  + from django.test import override_settings
+8  | from django.urls import reverse
+   - from django.test import override_settings
+9  | from django.utils import timezone
+   -
+10 | from rest_framework import status
+11 | from rest_framework.test import APITestCase
+   -
+12 | from rest_framework_simplejwt.tokens import RefreshToken
+--------------------------------------------------------------------------------
+17 | from apps.courses.models import Course
+   - from apps.students.models import Student
+   -
+18 | from apps.dashboard.services import DashboardService
+19 + from apps.students.models import Student
+20 |
+   |
+
+UP017 [*] Use `datetime.UTC` alias
+  --> apps\dashboard\tests.py:33:16
+   |
+31 |     REPORT_NOW = datetime(
+32 |         2026, 12, 15, 12, 0, 0,
+33 |         tzinfo=dt_timezone.utc
+   |                ^^^^^^^^^^^^^^^
+34 |     )
+   |
+help: Convert to `datetime.UTC` alias
+   |
+1  |
+   - from datetime import datetime, timedelta, timezone as dt_timezone
+2  + from datetime import datetime, timedelta, timezone as dt_timezone, UTC
+3  | from unittest.mock import patch
+--------------------------------------------------------------------------------
+32 |         2026, 12, 15, 12, 0, 0,
+   -         tzinfo=dt_timezone.utc
+33 +         tzinfo=UTC
+34 |     )
+   |
+
+UP017 [*] Use `datetime.UTC` alias
+   --> apps\dashboard\tests.py:108:24
+    |
+106 |                 0,
+107 |                 0,
+108 |                 tzinfo=dt_timezone.utc
+    |                        ^^^^^^^^^^^^^^^
+109 |             )
+    |
+help: Convert to `datetime.UTC` alias
+    |
+1   |
+    - from datetime import datetime, timedelta, timezone as dt_timezone
+2   + from datetime import datetime, timedelta, timezone as dt_timezone, UTC
+3   | from unittest.mock import patch
+--------------------------------------------------------------------------------
+107 |                 0,
+    -                 tzinfo=dt_timezone.utc
+108 +                 tzinfo=UTC
+109 |             )
+    |
+
+W293 [*] Blank line contains whitespace
+    --> apps\dashboard\tests.py:1150:1
+     |
+1148 |                 )
+1149 |
+1150 |
+     | ^^^^
+1151 |     def test_31_anonymous_and_inactive_users_rejected(self):
+     |
+help: Remove whitespace from blank line
+     |
+1149 |
+     -
+1150 +
+1151 |     def test_31_anonymous_and_inactive_users_rejected(self):
+     |
+
+SIM117 [*] Use a single `with` statement with multiple contexts instead of nested `with` statements
+    --> apps\dashboard\tests.py:1243:9
+     |
+1241 |       def test_33_dashboard_statistics_uses_two_queries(self):
+1242 |
+1243 | /         with self.report_time():
+1244 | |
+1245 | |             with self.assertNumQueries(2):
+     | |__________________________________________^
+1246 |
+1247 |                   result = (
+     |
+help: Combine `with` statements
+     |
+1242 |
+     -         with self.report_time():
+1243 +         with self.report_time(), self.assertNumQueries(2):
+1244 |
+     -             with self.assertNumQueries(2):
+     -
+     -                 result = (
+     -                     DashboardService.get_statistics()
+     -                 )
+1245 +             result = (
+1246 +                 DashboardService.get_statistics()
+1247 +             )
+1248 |
+     |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> apps\dashboard\urls.py:1:1
+  |
+1 | / from rest_framework.routers import DefaultRouter
+2 | |
+3 | | from apps.dashboard.views import DashboardViewSet
+  | |_________________________________________________^
+help: Organize imports
+  |
+4 |
+  -
+5 | app_name = "dashboard"
+  |
+
+W292 [*] No newline at end of file
+  --> apps\dashboard\urls.py:16:26
+   |
+14 | )
+15 |
+16 | urlpatterns = router.urls
+   |                          ^
+help: Add trailing newline
+   |
+15 |
+   - urlpatterns = router.urls
+16 + urlpatterns = router.urls
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> apps\dashboard\views.py:2:1
+   |
+ 2 | / from rest_framework import status, viewsets
+ 3 | | from rest_framework.decorators import action
+ 4 | | from rest_framework.permissions import IsAuthenticated
+ 5 | | from rest_framework.response import Response
+ 6 | |
+ 7 | | from drf_spectacular.utils import extend_schema
+ 8 | |
+ 9 | | from apps.dashboard.serializers import (
+10 | |     DashboardStatsSerializer,
+11 | |     CourseEnrollmentSerializer,
+12 | |     RegistrationTrendsQuerySerializer,
+13 | |     RegistrationTrendsSerializer,
+14 | |     PopularCoursesQuerySerializer,
+15 | |     PopularCourseSerializer,
+16 | |     RecentActivityQuerySerializer,
+17 | |     RecentActivitySerializer,
+18 | | )
+19 | |
+20 | | from drf_spectacular.utils import OpenApiExample
+21 | |
+22 | | from common.schema import (
+23 | |     ADMIN_READ_ERROR_RESPONSES,
+24 | |     ANALYTICS_ERROR_RESPONSES,
+25 | | )
+26 | |
+27 | | from apps.dashboard.services import DashboardService
+28 | |
+29 | | from common.permissions import IsAdmin
+   | |______________________________________^
+help: Organize imports
+   |
+1  |
+2  + from drf_spectacular.utils import OpenApiExample, extend_schema
+3  | from rest_framework import status, viewsets
+4  | from rest_framework.decorators import action
+5  | from rest_framework.permissions import IsAuthenticated
+6  | from rest_framework.response import Response
+   -
+   - from drf_spectacular.utils import extend_schema
+7  |
+8  | from apps.dashboard.serializers import (
+9  +     CourseEnrollmentSerializer,
+10 |     DashboardStatsSerializer,
+   -     CourseEnrollmentSerializer,
+   -     RegistrationTrendsQuerySerializer,
+   -     RegistrationTrendsSerializer,
+11 +     PopularCourseSerializer,
+12 |     PopularCoursesQuerySerializer,
+   -     PopularCourseSerializer,
+13 |     RecentActivityQuerySerializer,
+14 |     RecentActivitySerializer,
+15 +     RegistrationTrendsQuerySerializer,
+16 +     RegistrationTrendsSerializer,
+17 | )
+   -
+   - from drf_spectacular.utils import OpenApiExample
+   -
+18 + from apps.dashboard.services import DashboardService
+19 + from common.permissions import IsAdmin
+20 | from common.schema import (
+21 |     ADMIN_READ_ERROR_RESPONSES,
+22 |     ANALYTICS_ERROR_RESPONSES,
+23 | )
+   -
+   - from apps.dashboard.services import DashboardService
+   -
+   - from common.permissions import IsAdmin
+24 |
+   |
+
+F401 [*] `drf_spectacular.utils.extend_schema` imported but unused
+ --> apps\dashboard\views.py:7:35
+  |
+5 | from rest_framework.response import Response
+6 |
+7 | from drf_spectacular.utils import extend_schema
+  |                                   ^^^^^^^^^^^^^
+8 |
+9 | from apps.dashboard.serializers import (
+  |
+help: Remove unused import: `drf_spectacular.utils.extend_schema`
+  |
+6 |
+  - from drf_spectacular.utils import extend_schema
+7 |
+  |
+
+F401 [*] `drf_spectacular.utils.OpenApiExample` imported but unused
+  --> apps\dashboard\views.py:20:35
+   |
+18 | )
+19 |
+20 | from drf_spectacular.utils import OpenApiExample
+   |                                   ^^^^^^^^^^^^^^
+21 |
+22 | from common.schema import (
+   |
+help: Remove unused import: `drf_spectacular.utils.OpenApiExample`
+   |
+19 |
+   - from drf_spectacular.utils import OpenApiExample
+20 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> apps\dashboard\views.py:45:5
+   |
+43 |       filter_backends = []
+44 |
+45 | /     from drf_spectacular.utils import (
+46 | |     extend_schema,
+47 | |     OpenApiExample,
+48 | | )
+   | |_^
+49 |
+50 |       @extend_schema(
+   |
+help: Organize imports
+   |
+45 |     from drf_spectacular.utils import (
+   -     extend_schema,
+   -     OpenApiExample,
+   - )
+46 +         OpenApiExample,
+47 +         extend_schema,
+48 +     )
+49 |
+   |
+
+W293 [*] Blank line contains whitespace
+   --> apps\dashboard\views.py:262:1
+    |
+260 |         )
+261 |
+262 |
+    | ^^^^
+263 |     @extend_schema(
+264 |         tags=["Dashboard"],
+    |
+help: Remove whitespace from blank line
+    |
+261 |
+    -
+262 +
+263 |     @extend_schema(
+    |
+
+W292 [*] No newline at end of file
+   --> apps\dashboard\views.py:311:10
+    |
+309 |             serializer.data,
+310 |             status=status.HTTP_200_OK
+311 |         )
+    |          ^
+help: Add trailing newline
+    |
+310 |             status=status.HTTP_200_OK
+    -         )
+311 +         )
+    |
+
+W292 [*] No newline at end of file
+  --> apps\students\filters.py:33:10
+   |
+31 |             "roll_number",
+32 |             "is_active",
+33 |         ]
+   |          ^
+help: Add trailing newline
+   |
+32 |             "is_active",
+   -         ]
+33 +         ]
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> apps\students\models.py:1:1
+  |
+1 | / from django.db import models
+2 | |
+3 | | # Create your models here.
+4 | |
+5 | | from django.conf import settings
+6 | | from django.core.exceptions import ValidationError
+7 | | from django.core.validators import RegexValidator
+8 | | from django.db import models
+  | |____________________________^
+help: Organize imports
+  |
+  - from django.db import models
+  -
+1 | # Create your models here.
+  -
+2 | from django.conf import settings
+  |
+
+F811 [*] Redefinition of unused `models` from line 1
+ --> apps\students\models.py:8:23
+  |
+6 | from django.core.exceptions import ValidationError
+7 | from django.core.validators import RegexValidator
+8 | from django.db import models
+  |                       ^^^^^^ `models` redefined here
+  |
+ ::: apps\students\models.py:1:23
+  |
+1 | from django.db import models
+  |                       ------ previous definition of `models` here
+2 |
+3 | # Create your models here.
+  |
+help: Remove definition: `models`
+  |
+7 | from django.core.validators import RegexValidator
+  - from django.db import models
+8 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> apps\students\serializers.py:1:1
+   |
+ 1 | / from django.contrib.auth.password_validation import (
+ 2 | |     validate_password,
+ 3 | | )
+ 4 | | from django.core.exceptions import (
+ 5 | |     ValidationError as DjangoValidationError,
+ 6 | | )
+ 7 | | from django.db import IntegrityError
+ 8 | |
+ 9 | | from rest_framework import serializers
+10 | |
+11 | | from apps.accounts.models import User
+12 | | from apps.courses.models import Course
+13 | | from apps.students.models import Student
+14 | | from apps.students.services import StudentService
+   | |_________________________________________________^
+help: Organize imports
+  |
+7 | from django.db import IntegrityError
+  -
+8 | from rest_framework import serializers
+  |
+
+W292 [*] No newline at end of file
+   --> apps\students\serializers.py:291:6
+    |
+289 |     student_ids = serializers.ListField(
+290 |         child=serializers.IntegerField()
+291 |     )
+    |      ^
+help: Add trailing newline
+    |
+290 |         child=serializers.IntegerField()
+    -     )
+291 +     )
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> apps\students\services.py:1:1
+   |
+ 1 | / from django.db import transaction
+ 2 | | from django.utils import timezone
+ 3 | | from rest_framework.exceptions import NotFound, ValidationError
+ 4 | | from rest_framework_simplejwt.token_blacklist.models import (
+ 5 | |     OutstandingToken,
+ 6 | |     BlacklistedToken,
+ 7 | | )
+ 8 | |
+ 9 | | from apps.accounts.models import User
+10 | | from apps.courses.models import Course
+11 | | from apps.students.models import Student
+12 | | from common.exceptions import ConflictError
+   | |___________________________________________^
+help: Organize imports
+  |
+4 | from rest_framework_simplejwt.token_blacklist.models import (
+5 +     BlacklistedToken,
+6 |     OutstandingToken,
+  -     BlacklistedToken,
+7 | )
+  |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> apps\students\services.py:158:9
+    |
+156 |           )
+157 |
+158 | /         if mode == "restrict":
+159 | |
+160 | |             if student.course_id is not None:
+    | |_____________________________________________^
+161 |                   raise ConflictError(
+162 |                       "Cannot delete a student who is "
+    |
+help: Combine `if` statements using `and`
+    |
+157 |
+    -         if mode == "restrict":
+    -
+    -             if student.course_id is not None:
+    -                 raise ConflictError(
+    -                     "Cannot delete a student who is "
+    -                     "currently assigned to a course."
+    -                 )
+158 +         if mode == "restrict" and student.course_id is not None:
+159 +             raise ConflictError(
+160 +                 "Cannot delete a student who is "
+161 +                 "currently assigned to a course."
+162 +             )
+163 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+W292 [*] No newline at end of file
+   --> apps\students\services.py:306:10
+    |
+304 |             ),
+305 |             "student_ids": student_ids,
+306 |         }
+    |          ^
+help: Add trailing newline
+    |
+305 |             "student_ids": student_ids,
+    -         }
+306 +         }
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> apps\students\tests.py:1:1
+   |
+ 1 | / from unittest.mock import patch
+ 2 | |
+ 3 | | from django.core.cache import cache
+ 4 | | from django.db import IntegrityError
+ 5 | | from django.urls import reverse
+ 6 | |
+ 7 | | from rest_framework import status
+ 8 | | from rest_framework.test import APITestCase
+ 9 | | from rest_framework_simplejwt.tokens import RefreshToken
+10 | |
+11 | | from apps.accounts.models import User
+12 | | from apps.courses.models import Course
+13 | | from apps.students.models import Student
+14 | | from apps.students.serializers import StudentReadSerializer
+   | |___________________________________________________________^
+help: Organize imports
+  |
+5 | from django.urls import reverse
+  -
+6 | from rest_framework import status
+  |
+
+W292 [*] No newline at end of file
+    --> apps\students\tests.py:1225:10
+     |
+1223 |             "access",
+1224 |             login_response.data
+1225 |         )
+     |          ^
+help: Add trailing newline
+     |
+1224 |             login_response.data
+     -         )
+1225 +         )
+     |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> apps\students\urls.py:1:1
+  |
+1 | / from rest_framework.routers import DefaultRouter
+2 | |
+3 | | from apps.students.views import StudentViewSet
+  | |______________________________________________^
+help: Organize imports
+  |
+4 |
+  -
+5 | app_name = "students"
+  |
+
+W292 [*] No newline at end of file
+  --> apps\students\urls.py:16:26
+   |
+14 | )
+15 |
+16 | urlpatterns = router.urls
+   |                          ^
+help: Add trailing newline
+   |
+15 |
+   - urlpatterns = router.urls
+16 + urlpatterns = router.urls
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> apps\students\views.py:1:1
+   |
+ 1 | / from django.db import IntegrityError, transaction
+ 2 | | from common.exceptions import ConflictError
+ 3 | | from django_filters.rest_framework import (
+ 4 | |     DjangoFilterBackend,
+ 5 | | )
+ 6 | |
+ 7 | | from rest_framework import (
+ 8 | |     filters,
+ 9 | |     status,
+10 | |     viewsets,
+11 | | )
+12 | | from rest_framework.decorators import action
+13 | | from rest_framework.permissions import IsAuthenticated
+14 | | from rest_framework.response import Response
+15 | |
+16 | | from drf_spectacular.utils import (
+17 | |     extend_schema,
+18 | |     extend_schema_view,
+19 | |     OpenApiParameter,
+20 | | )
+21 | |
+22 | | from apps.students.models import Student
+23 | | from apps.students.filters import StudentFilter
+24 | | from apps.students.services import StudentService
+25 | | from apps.students.serializers import (
+26 | |     StudentReadSerializer,
+27 | |     StudentWriteSerializer,
+28 | |     StudentDeletionSerializer,
+29 | |     BulkCourseReassignmentSerializer,
+30 | |     BulkCourseReassignmentResponseSerializer,
+31 | | )
+32 | | from common.permissions import IsAdmin, IsStudent
+33 | |
+34 | | from apps.audit.models import AuditLog
+35 | | from apps.audit.services import AuditService
+36 | |
+37 | | from common.exceptions import ConflictError
+38 | |
+39 | | from rest_framework.exceptions import NotFound
+   | |______________________________________________^
+40 |
+41 |   @extend_schema_view(
+   |
+help: Organize imports
+   |
+1  | from django.db import IntegrityError, transaction
+   - from common.exceptions import ConflictError
+2  | from django_filters.rest_framework import (
+3  |     DjangoFilterBackend,
+4  | )
+   -
+5  + from drf_spectacular.utils import (
+6  +     OpenApiParameter,
+7  +     extend_schema,
+8  +     extend_schema_view,
+9  + )
+10 | from rest_framework import (
+--------------------------------------------------------------------------------
+15 | from rest_framework.decorators import action
+16 + from rest_framework.exceptions import NotFound
+17 | from rest_framework.permissions import IsAuthenticated
+18 | from rest_framework.response import Response
+19 |
+   - from drf_spectacular.utils import (
+   -     extend_schema,
+   -     extend_schema_view,
+   -     OpenApiParameter,
+   - )
+   -
+   - from apps.students.models import Student
+20 + from apps.audit.models import AuditLog
+21 + from apps.audit.services import AuditService
+22 | from apps.students.filters import StudentFilter
+   - from apps.students.services import StudentService
+23 + from apps.students.models import Student
+24 | from apps.students.serializers import (
+25 +     BulkCourseReassignmentResponseSerializer,
+26 +     BulkCourseReassignmentSerializer,
+27 +     StudentDeletionSerializer,
+28 |     StudentReadSerializer,
+29 |     StudentWriteSerializer,
+   -     StudentDeletionSerializer,
+   -     BulkCourseReassignmentSerializer,
+   -     BulkCourseReassignmentResponseSerializer,
+30 | )
+31 + from apps.students.services import StudentService
+32 + from common.exceptions import ConflictError
+33 | from common.permissions import IsAdmin, IsStudent
+34 |
+   - from apps.audit.models import AuditLog
+   - from apps.audit.services import AuditService
+   -
+   - from common.exceptions import ConflictError
+   -
+   - from rest_framework.exceptions import NotFound
+35 |
+   |
+
+F811 [*] Redefinition of unused `ConflictError` from line 2
+  --> apps\students\views.py:37:31
+   |
+35 | from apps.audit.services import AuditService
+36 |
+37 | from common.exceptions import ConflictError
+   |                               ^^^^^^^^^^^^^ `ConflictError` redefined here
+38 |
+39 | from rest_framework.exceptions import NotFound
+   |
+  ::: apps\students\views.py:2:31
+   |
+ 1 | from django.db import IntegrityError, transaction
+ 2 | from common.exceptions import ConflictError
+   |                               ------------- previous definition of `ConflictError` here
+ 3 | from django_filters.rest_framework import (
+ 4 |     DjangoFilterBackend,
+   |
+help: Remove definition: `ConflictError`
+   |
+36 |
+   - from common.exceptions import ConflictError
+37 |
+   |
+
+SIM118 Use `key in dict` instead of `key in dict.keys()`
+   --> apps\students\views.py:222:17
+    |
+220 |         changed_fields = [
+221 |             field
+222 |             for field in serializer.validated_data.keys()
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+223 |             if field != "password"
+224 |         ]
+    |
+help: Remove `.keys()`
+    |
+221 |             field
+    -             for field in serializer.validated_data.keys()
+222 +             for field in serializer.validated_data
+223 |             if field != "password"
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+W292 [*] No newline at end of file
+   --> apps\students\views.py:509:10
+    |
+507 |             response_serializer.data,
+508 |             status=status.HTTP_200_OK
+509 |         )
+    |          ^
+help: Add trailing newline
+    |
+508 |             status=status.HTTP_200_OK
+    -         )
+509 +         )
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> common\exceptions.py:1:1
+  |
+1 | / import logging
+2 | |
+3 | | from rest_framework.exceptions import APIException
+4 | | from rest_framework.views import exception_handler
+  | |__________________________________________________^
+help: Organize imports
+  |
+5 |
+  -
+6 | logger = logging.getLogger("scms")
+  |
+
+W292 [*] No newline at end of file
+  --> common\exceptions.py:86:20
+   |
+84 |         response.data = error_data
+85 |
+86 |     return response
+   |                    ^
+help: Add trailing newline
+   |
+85 |
+   -     return response
+86 +     return response
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> common\schema.py:1:1
+  |
+1 | / from drf_spectacular.utils import (
+2 | |     OpenApiExample,
+3 | |     OpenApiResponse,
+4 | | )
+5 | |
+6 | | from common.serializers import APIErrorSerializer
+  | |_________________________________________________^
+help: Organize imports
+  |
+7 |
+  -
+8 | BAD_REQUEST_RESPONSE = OpenApiResponse(
+  |
+
+W292 [*] No newline at end of file
+   --> common\schema.py:107:2
+    |
+105 |     400: BAD_REQUEST_RESPONSE,
+106 |     **ADMIN_READ_ERROR_RESPONSES,
+107 | }
+    |  ^
+help: Add trailing newline
+    |
+106 |     **ADMIN_READ_ERROR_RESPONSES,
+    - }
+107 + }
+    |
+
+W292 [*] No newline at end of file
+  --> common\serializers.py:19:37
+   |
+17 |     message = serializers.CharField()
+18 |
+19 |     errors = serializers.JSONField()
+   |                                     ^
+help: Add trailing newline
+   |
+18 |
+   -     errors = serializers.JSONField()
+19 +     errors = serializers.JSONField()
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> config\settings.py:13:1
+   |
+11 |   """
+12 |
+13 | / from pathlib import Path
+14 | | import environ
+15 | | from datetime import timedelta
+   | |______________________________^
+16 |   # Build paths inside the project like this: BASE_DIR / 'subdir'.
+17 |   BASE_DIR = Path(__file__).resolve().parent.parent
+   |
+help: Organize imports
+   |
+12 |
+13 + from datetime import timedelta
+14 | from pathlib import Path
+15 +
+16 | import environ
+   - from datetime import timedelta
+17 +
+18 | # Build paths inside the project like this: BASE_DIR / 'subdir'.
+   |
+
+W292 [*] No newline at end of file
+   --> config\settings.py:399:2
+    |
+397 |         },
+398 |     },
+399 | }
+    |  ^
+help: Add trailing newline
+    |
+398 |     },
+    - }
+399 + }
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> config\urls.py:1:1
+  |
+1 | / from django.contrib import admin
+2 | | from django.urls import include, path
+3 | |
+4 | | from drf_spectacular.views import (
+5 | |     SpectacularAPIView,
+6 | |     SpectacularSwaggerView,
+7 | |     SpectacularRedocView,
+8 | | )
+  | |_^
+help: Organize imports
+  |
+2 | from django.urls import include, path
+  -
+3 | from drf_spectacular.views import (
+4 |     SpectacularAPIView,
+5 +     SpectacularRedocView,
+6 |     SpectacularSwaggerView,
+  -     SpectacularRedocView,
+7 | )
+  -
+8 |
+  |
+
+W292 [*] No newline at end of file
+  --> config\urls.py:68:2
+   |
+66 |         name="redoc"
+67 |     ),
+68 | ]
+   |  ^
+help: Add trailing newline
+   |
+67 |     ),
+   - ]
+68 + ]
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\test_advanced_operations.py:2:1
+   |
+ 2 | / from unittest.mock import patch
+ 3 | |
+ 4 | | from django.core.cache import cache
+ 5 | | from django.db import IntegrityError
+ 6 | | from django.urls import reverse
+ 7 | |
+ 8 | | from rest_framework import status
+ 9 | | from rest_framework.test import APITestCase
+10 | |
+11 | | from rest_framework_simplejwt.tokens import RefreshToken
+12 | | from rest_framework_simplejwt.token_blacklist.models import (
+13 | |     BlacklistedToken,
+14 | | )
+15 | |
+16 | | from apps.accounts.models import User
+17 | | from apps.audit.models import AuditLog
+18 | | from apps.audit.services import AuditService
+19 | | from apps.courses.models import Course
+20 | | from apps.students.models import Student
+   | |________________________________________^
+help: Organize imports
+   |
+6  | from django.urls import reverse
+   -
+7  | from rest_framework import status
+8  | from rest_framework.test import APITestCase
+   -
+   - from rest_framework_simplejwt.tokens import RefreshToken
+9  | from rest_framework_simplejwt.token_blacklist.models import (
+10 |     BlacklistedToken,
+11 | )
+12 + from rest_framework_simplejwt.tokens import RefreshToken
+13 |
+   |
+
+Found 74 errors.
+[*] 65 fixable with `--fix` (2 unsafe fixes available with `--fix --unsafe-fixes`).

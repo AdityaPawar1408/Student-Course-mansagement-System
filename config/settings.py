@@ -10,9 +10,11 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
-from pathlib import Path
-import environ
 from datetime import timedelta
+from pathlib import Path
+
+import environ
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -50,13 +52,11 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-
     # Third-party applications
     "rest_framework",
     "rest_framework_simplejwt.token_blacklist",
     "drf_spectacular",
     "django_filters",
-
     # Local applications
     "apps.accounts.apps.AccountsConfig",
     "apps.students.apps.StudentsConfig",
@@ -67,33 +67,33 @@ INSTALLED_APPS = [
 
 
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = 'config.urls'
+ROOT_URLCONF = "config.urls"
 
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
             ],
         },
     },
 ]
 
-WSGI_APPLICATION = 'config.wsgi.application'
+WSGI_APPLICATION = "config.wsgi.application"
 
 
 # Database
@@ -122,16 +122,16 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
 ]
 
@@ -139,9 +139,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = "en-us"
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = "UTC"
 
 USE_I18N = True
 
@@ -151,12 +151,12 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = "static/"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Custom user model
 AUTH_USER_MODEL = "accounts.User"
@@ -170,75 +170,44 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
-
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
-
-    "DEFAULT_SCHEMA_CLASS": (
-        "drf_spectacular.openapi.AutoSchema"
-    ),
-
-    "DEFAULT_PAGINATION_CLASS": (
-        "rest_framework.pagination.PageNumberPagination"
-    ),
-
+    "DEFAULT_SCHEMA_CLASS": ("drf_spectacular.openapi.AutoSchema"),
+    "DEFAULT_PAGINATION_CLASS": ("rest_framework.pagination.PageNumberPagination"),
     "PAGE_SIZE": 10,
-
     "DEFAULT_THROTTLE_RATES": {
         "login": "10/minute",
         "token_refresh": "30/minute",
     },
-
-    "EXCEPTION_HANDLER": (
-    "common.exceptions.custom_exception_handler"
-),
+    "EXCEPTION_HANDLER": ("common.exceptions.custom_exception_handler"),
 }
-
 
 
 # JWT Authentication Configuration
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
-
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
-
     "ROTATE_REFRESH_TOKENS": True,
-
     "BLACKLIST_AFTER_ROTATION": True,
-
     "UPDATE_LAST_LOGIN": False,
-
     "ALGORITHM": "HS256",
-
     "SIGNING_KEY": env("JWT_SIGNING_KEY"),
-
     "AUTH_HEADER_TYPES": ("Bearer",),
-
     "USER_ID_FIELD": "user_id",
-
     "USER_ID_CLAIM": "user_id",
-
-    "AUTH_TOKEN_CLASSES": (
-        "rest_framework_simplejwt.tokens.AccessToken",
-    ),
-
+    "AUTH_TOKEN_CLASSES": ("rest_framework_simplejwt.tokens.AccessToken",),
     "TOKEN_TYPE_CLAIM": "token_type",
-
     "CHECK_REVOKE_TOKEN": True,
-
     "REVOKE_TOKEN_CLAIM": "hash_password",
 }
-
-
 
 
 # OpenAPI and Swagger Configuration
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "Student and Course Management API",
-
     "DESCRIPTION": """
 ## Student and Course Management System (SCMS)
 
@@ -276,38 +245,26 @@ and assigned course.
 
 All application endpoints use the `/api/v1/` prefix.
 """,
-
     "VERSION": "1.0.0",
-
     "SERVE_INCLUDE_SCHEMA": False,
-
     "COMPONENT_SPLIT_REQUEST": True,
-
     "SORT_OPERATIONS": True,
-
     "TAGS": [
         {
             "name": "Authentication",
-            "description": "JWT authentication and account access."
+            "description": "JWT authentication and account access.",
         },
-        {
-            "name": "Courses",
-            "description": "Course management and enrollment."
-        },
+        {"name": "Courses", "description": "Course management and enrollment."},
         {
             "name": "Students",
-            "description": "Student management and account lifecycle."
+            "description": "Student management and account lifecycle.",
         },
         {
             "name": "Dashboard",
-            "description": "Administrative statistics and analytics."
+            "description": "Administrative statistics and analytics.",
         },
-        {
-            "name": "Audit Logs",
-            "description": "Administrative operation history."
-        },
+        {"name": "Audit Logs", "description": "Administrative operation history."},
     ],
-
     "SWAGGER_UI_SETTINGS": {
         "deepLinking": True,
         "persistAuthorization": False,
@@ -322,77 +279,41 @@ All application endpoints use the `/api/v1/` prefix.
 
 LOG_DIR = BASE_DIR / "logs"
 
-LOG_DIR.mkdir(
-    parents=True,
-    exist_ok=True
-)
+LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 
 LOGGING = {
-
     "version": 1,
-
     "disable_existing_loggers": False,
-
     "formatters": {
-
         "standard": {
-
-            "format": (
-                "{asctime} | "
-                "{levelname} | "
-                "{name} | "
-                "{message}"
-            ),
-
+            "format": ("{asctime} | {levelname} | {name} | {message}"),
             "style": "{",
         },
     },
-
     "handlers": {
-
         "console": {
-
             "class": "logging.StreamHandler",
-
             "formatter": "standard",
-
             "level": "INFO",
         },
-
         "application_file": {
-
-            "class": (
-                "logging.handlers.RotatingFileHandler"
-            ),
-
-            "filename": str(
-                LOG_DIR / "application.log"
-            ),
-
+            "class": ("logging.handlers.RotatingFileHandler"),
+            "filename": str(LOG_DIR / "application.log"),
             "maxBytes": 5 * 1024 * 1024,
-
             "backupCount": 3,
-
             "formatter": "standard",
-
             "level": "INFO",
-
             "encoding": "utf-8",
         },
     },
-
     "loggers": {
-
         "scms": {
-
             "handlers": [
                 "console",
                 "application_file",
             ],
-
             "level": "INFO",
-
             "propagate": False,
         },
     },

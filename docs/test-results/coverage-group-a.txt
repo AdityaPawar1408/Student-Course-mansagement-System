@@ -1,0 +1,54 @@
+Name                            Stmts   Miss Branch BrPart   Cover   Missing
+----------------------------------------------------------------------------
+apps\__init__.py                    0      0      0      0 100.00%
+apps\accounts\__init__.py           0      0      0      0 100.00%
+apps\accounts\admin.py             17      0      0      0 100.00%
+apps\accounts\apps.py               4      0      0      0 100.00%
+apps\accounts\forms.py             10      0      0      0 100.00%
+apps\accounts\managers.py          28      0     10      0 100.00%
+apps\accounts\models.py            29      0      0      0 100.00%
+apps\accounts\serializers.py       27      0      0      0 100.00%
+apps\accounts\urls.py               7      1      2      1  77.78%   42
+apps\accounts\views.py             58      3      2      0  95.00%   114, 161, 182
+apps\audit\__init__.py              0      0      0      0 100.00%
+apps\audit\admin.py                19      4      0      0  78.95%   46, 49, 52, 55
+apps\audit\apps.py                  4      0      0      0 100.00%
+apps\audit\filters.py               8      0      0      0 100.00%
+apps\audit\models.py               30      1      0      0  96.67%   59
+apps\audit\serializers.py           7      0      0      0 100.00%
+apps\audit\services.py             11      1      2      1  84.62%   33
+apps\audit\urls.py                  6      0      0      0 100.00%
+apps\audit\views.py                17      0      0      0 100.00%
+apps\courses\__init__.py            0      0      0      0 100.00%
+apps\courses\admin.py              17      3      0      0  82.35%   35-37, 44
+apps\courses\apps.py                4      0      0      0 100.00%
+apps\courses\filters.py             9      0      0      0 100.00%
+apps\courses\models.py             18      1      0      0  94.44%   51
+apps\courses\serializers.py        39      4     10      4  83.67%   33, 41, 49, 55
+apps\courses\urls.py                6      0      0      0 100.00%
+apps\courses\views.py              78      8      6      1  89.29%   104-105, 123-124, 150-151, 181-183
+apps\dashboard\__init__.py          0      0      0      0 100.00%
+apps\dashboard\admin.py             0      0      0      0 100.00%
+apps\dashboard\apps.py              4      0      0      0 100.00%
+apps\dashboard\models.py            0      0      0      0 100.00%
+apps\dashboard\serializers.py      46      0      0      0 100.00%
+apps\dashboard\services.py         45      0      2      0 100.00%
+apps\dashboard\urls.py              6      0      0      0 100.00%
+apps\dashboard\views.py            53      0      0      0 100.00%
+apps\students\__init__.py           0      0      0      0 100.00%
+apps\students\admin.py             15      1      0      0  93.33%   54
+apps\students\apps.py               4      0      0      0 100.00%
+apps\students\filters.py           10      0      0      0 100.00%
+apps\students\models.py            29      3      2      1  87.10%   70, 79, 83
+apps\students\serializers.py       97      5     20      3  93.16%   104, 112, 120, 153, 173
+apps\students\services.py         106      5     28      4  93.28%   24-25, 124, 157->162, 174->179, 207-208, 216->223
+apps\students\urls.py               6      0      0      0 100.00%
+apps\students\views.py            113      0      8      0 100.00%
+common\__init__.py                  0      0      0      0 100.00%
+common\exceptions.py               22      1      4      1  92.31%   64
+common\permissions.py              18      1      2      0  95.00%   44
+common\schema.py                   10      0      0      0 100.00%
+common\serializers.py               7      0      0      0 100.00%
+common\throttles.py                 9      0      0      0 100.00%
+----------------------------------------------------------------------------
+TOTAL                            1053     42     98     16  94.96%

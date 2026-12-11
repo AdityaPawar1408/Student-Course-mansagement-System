@@ -5,9 +5,7 @@ from apps.students.models import Student
 
 
 class CourseSerializer(serializers.ModelSerializer):
-    enrolled_students = serializers.IntegerField(
-        read_only=True
-    )
+    enrolled_students = serializers.IntegerField(read_only=True)
 
     class Meta:
         model = Course
@@ -32,9 +30,7 @@ class CourseSerializer(serializers.ModelSerializer):
         value = value.strip()
 
         if not value:
-            raise serializers.ValidationError(
-                "Course name cannot be empty."
-            )
+            raise serializers.ValidationError("Course name cannot be empty.")
 
         return value
 
@@ -42,23 +38,15 @@ class CourseSerializer(serializers.ModelSerializer):
         value = value.strip().upper()
 
         if not value:
-            raise serializers.ValidationError(
-                "Course code cannot be empty."
-            )
+            raise serializers.ValidationError("Course code cannot be empty.")
 
-        queryset = Course.objects.filter(
-            course_code__iexact=value
-        )
+        queryset = Course.objects.filter(course_code__iexact=value)
 
         if self.instance is not None:
-            queryset = queryset.exclude(
-                pk=self.instance.pk
-            )
+            queryset = queryset.exclude(pk=self.instance.pk)
 
         if queryset.exists():
-            raise serializers.ValidationError(
-                "A course with this code already exists."
-            )
+            raise serializers.ValidationError("A course with this code already exists.")
 
         return value
 
@@ -72,10 +60,7 @@ class CourseSerializer(serializers.ModelSerializer):
 
 
 class CourseStudentSerializer(serializers.ModelSerializer):
-    email = serializers.EmailField(
-        source="user.email",
-        read_only=True
-    )
+    email = serializers.EmailField(source="user.email", read_only=True)
 
     class Meta:
         model = Student

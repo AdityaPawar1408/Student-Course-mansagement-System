@@ -1,4 +1,3 @@
-
 from django.contrib.auth.base_user import BaseUserManager
 
 
@@ -29,9 +28,7 @@ class UserManager(BaseUserManager):
 
         return user
 
-    def create_superuser(
-        self, email, password=None, **extra_fields
-    ):
+    def create_superuser(self, email, password=None, **extra_fields):
         """Create and save a superuser."""
 
         extra_fields.setdefault("role", "ADMIN")
@@ -40,24 +37,16 @@ class UserManager(BaseUserManager):
         extra_fields.setdefault("is_active", True)
 
         if extra_fields.get("is_staff") is not True:
-            raise ValueError(
-                "Superuser must have is_staff=True."
-            )
+            raise ValueError("Superuser must have is_staff=True.")
 
         if extra_fields.get("is_superuser") is not True:
-            raise ValueError(
-                "Superuser must have is_superuser=True."
-            )
+            raise ValueError("Superuser must have is_superuser=True.")
 
         if extra_fields.get("role") != "ADMIN":
-            raise ValueError(
-                "Superuser must have the ADMIN role."
-            )
+            raise ValueError("Superuser must have the ADMIN role.")
 
         if not password:
-            raise ValueError(
-                "Superuser must have a password."
-            )
+            raise ValueError("Superuser must have a password.")
 
         return self.create_user(
             email,

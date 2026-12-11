@@ -1,19 +1,22 @@
+from types import SimpleNamespace
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.urls import reverse
-
 from rest_framework import status
-from rest_framework.test import APITestCase
-
+from rest_framework.test import APIRequestFactory, APITestCase
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from common.permissions import (
+    IsAdmin,
+    IsAdminOrStudentOwner,
+    IsStudent,
+)
 
 User = get_user_model()
 
 
 class AuthenticationTests(APITestCase):
-
     @classmethod
     def setUpTestData(cls):
         cls.admin_user = User.objects.create_superuser(
@@ -38,11 +41,7 @@ class AuthenticationTests(APITestCase):
     def authenticate(self, user):
         refresh = RefreshToken.for_user(user)
 
-        self.client.credentials(
-            HTTP_AUTHORIZATION=(
-                f"Bearer {refresh.access_token}"
-            )
-        )
+        self.client.credentials(HTTP_AUTHORIZATION=(f"Bearer {refresh.access_token}"))
 
         return refresh
 
@@ -130,9 +129,7 @@ class AuthenticationTests(APITestCase):
         self.assertNotIn("password", response.data)
 
     def test_token_refresh(self):
-        refresh = RefreshToken.for_user(
-            self.student_user
-        )
+        refresh = RefreshToken.for_user(self.student_user)
 
         response = self.client.post(
             self.refresh_url,
@@ -149,9 +146,7 @@ class AuthenticationTests(APITestCase):
         self.assertIn("refresh", response.data)
 
     def test_old_refresh_token_rejected(self):
-        refresh = RefreshToken.for_user(
-            self.student_user
-        )
+        refresh = RefreshToken.for_user(self.student_user)
 
         payload = {"refresh": str(refresh)}
 
@@ -178,9 +173,7 @@ class AuthenticationTests(APITestCase):
         )
 
     def test_logout_blacklists_refresh_token(self):
-        refresh = self.authenticate(
-            self.student_user
-        )
+        refresh = self.authenticate(self.student_user)
 
         response = self.client.post(
             self.logout_url,
@@ -209,9 +202,7 @@ class AuthenticationTests(APITestCase):
     def test_cannot_logout_another_user(self):
         self.authenticate(self.student_user)
 
-        admin_refresh = RefreshToken.for_user(
-            self.admin_user
-        )
+        admin_refresh = RefreshToken.for_user(self.admin_user)
 
         response = self.client.post(
             self.logout_url,
@@ -226,9 +217,7 @@ class AuthenticationTests(APITestCase):
 
     def test_inactive_user_cannot_login(self):
         self.student_user.is_active = False
-        self.student_user.save(
-            update_fields=["is_active"]
-        )
+        self.student_user.save(update_fields=["is_active"])
 
         response = self.client.post(
             self.login_url,
@@ -245,20 +234,7 @@ class AuthenticationTests(APITestCase):
         )
 
 
-
-from rest_framework.test import APIRequestFactory
-
-from common.permissions import (
-    IsAdmin,
-    IsStudent,
-    IsAdminOrStudentOwner,
-)
-
-from types import SimpleNamespace
-
-
 class RolePermissionTests(APITestCase):
-
     @classmethod
     def setUpTestData(cls):
         cls.admin_user = User.objects.create_superuser(
@@ -284,66 +260,46 @@ class RolePermissionTests(APITestCase):
     def test_admin_permission_allows_admin(self):
         request = self.make_request(self.admin_user)
 
-        self.assertTrue(
-            IsAdmin().has_permission(request, None)
-        )
+        self.assertTrue(IsAdmin().has_permission(request, None))
 
     def test_admin_permission_denies_student(self):
         request = self.make_request(self.student_user)
 
-        self.assertFalse(
-            IsAdmin().has_permission(request, None)
-        )
+        self.assertFalse(IsAdmin().has_permission(request, None))
 
     def test_student_permission_allows_student(self):
         request = self.make_request(self.student_user)
 
-        self.assertTrue(
-            IsStudent().has_permission(request, None)
-        )
+        self.assertTrue(IsStudent().has_permission(request, None))
 
     def test_student_permission_denies_admin(self):
         request = self.make_request(self.admin_user)
 
-        self.assertFalse(
-            IsStudent().has_permission(request, None)
-        )
+        self.assertFalse(IsStudent().has_permission(request, None))
 
     def test_student_can_access_own_record(self):
         request = self.make_request(self.student_user)
 
-        student_record = SimpleNamespace(
-            user_id=self.student_user.pk
-        )
+        student_record = SimpleNamespace(user_id=self.student_user.pk)
 
         self.assertTrue(
-            IsAdminOrStudentOwner().has_object_permission(
-                request, None, student_record
-            )
+            IsAdminOrStudentOwner().has_object_permission(request, None, student_record)
         )
 
     def test_student_cannot_access_another_record(self):
         request = self.make_request(self.student_user)
 
-        student_record = SimpleNamespace(
-            user_id=self.other_student.pk
-        )
+        student_record = SimpleNamespace(user_id=self.other_student.pk)
 
         self.assertFalse(
-            IsAdminOrStudentOwner().has_object_permission(
-                request, None, student_record
-            )
+            IsAdminOrStudentOwner().has_object_permission(request, None, student_record)
         )
 
     def test_admin_can_access_any_student_record(self):
         request = self.make_request(self.admin_user)
 
-        student_record = SimpleNamespace(
-            user_id=self.student_user.pk
-        )
+        student_record = SimpleNamespace(user_id=self.student_user.pk)
 
         self.assertTrue(
-            IsAdminOrStudentOwner().has_object_permission(
-                request, None, student_record
-            )
+            IsAdminOrStudentOwner().has_object_permission(request, None, student_record)
         )

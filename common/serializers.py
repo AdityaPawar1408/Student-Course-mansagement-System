@@ -6,9 +6,7 @@ class APIErrorSerializer(serializers.Serializer):
     Common schema for handled API exceptions.
     """
 
-    success = serializers.BooleanField(
-        default=False
-    )
+    success = serializers.BooleanField(default=False)
 
     status_code = serializers.IntegerField()
 
